@@ -238,6 +238,16 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
 .notfit p{margin:0;color:var(--soft)}
 .klarna{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;color:#D8C587;margin-top:22px;padding-top:16px;border-top:1px solid rgba(216,197,135,.35);max-width:46ch}
 .amt{line-height:1.05}
+.price .two{align-items:start}
+.pcard{padding:clamp(26px,4vw,44px);border:1px solid rgba(216,197,135,.45);outline:1px solid rgba(216,197,135,.2);outline-offset:-8px;border-radius:16px;background:rgba(245,240,230,.04)}
+.pcard .amt{margin-top:8px}
+.pcard .klarna{margin-top:14px;padding-top:0;border-top:0;font-size:18px}
+.pinc{list-style:none;margin:26px 0 30px;padding:22px 0 0;border-top:1px solid rgba(216,197,135,.3);display:grid;gap:12px}
+.pinc li{position:relative;padding-left:22px;font-size:16px;opacity:.92}
+.pinc li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;transform:rotate(45deg);background:#D8C587}
+.pbtn{width:100%}
+.pmeta{font-size:13px;opacity:.75;margin:14px 0 0;text-align:center}
+.price .after caption{padding-bottom:12px}
 </style>
 </head>
 <body>
@@ -402,12 +412,18 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
 
 <section class="band price" id="investment">
   <div class="wrap two">
-    <div>
+    <div class="pcard">
       <div class="lab">Your investment</div>
       <div class="amt">$1,997</div>
-      <div class="klarna">Or pay over time with Klarna at checkout</div>
-      <p style="margin-top:16px;max-width:46ch">90 days of coaching, building it together, 90 days of PRISM access, team training (your VA or front desk can join every call at no extra cost) and accountability. The next cohort starts Monday, January 11, and it's limited to 10 businesses so every salon gets real attention. Built for salons on Phorest or Zenoti.</p>
-      <a class="btn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener" style="margin-top:8px">Reserve your spot</a>
+      <div class="klarna">Pay in full, or over time with Klarna at checkout</div>
+      <ul class="pinc">
+        <li>90 days of coaching, building it together</li>
+        <li>90 days of PRISM access</li>
+        <li>Team training, and your VA or front desk joins every call free</li>
+        <li>Weekly accountability on 12 live calls</li>
+      </ul>
+      <a class="btn pbtn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
+      <p class="pmeta">Starts Monday, January 11 &#183; Limited to 10 businesses &#183; For salons on Phorest or Zenoti</p>
     </div>
     <div>
       <table class="after">
