@@ -254,6 +254,20 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
 .pafter .after caption{padding-bottom:10px}
 .pafter .fine{text-align:left}
 @media(max-width:600px){.pinc{grid-template-columns:1fr}}
+.phead .was{margin-top:18px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,230,.75)}
+.phead .was s{font-family:"Playfair Display",serif;font-size:26px;letter-spacing:0;text-transform:none;margin-left:8px;color:rgba(245,240,230,.7);text-decoration-thickness:2px;text-decoration-color:#D8C587}
+.phead .save{display:inline-block;margin-top:6px;padding:6px 16px;border:1px solid rgba(216,197,135,.5);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D8C587}
+.phead .save{display:table;margin:6px auto 0}
+.stack-h{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D8C587;margin-bottom:6px}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0 14px 22px;border-bottom:1px solid rgba(216,197,135,.2);position:relative;font-size:16px}
+.stack li::before{content:"";position:absolute;left:0;top:1.35em;width:7px;height:7px;transform:rotate(45deg);background:#D8C587}
+.stack li b{font-family:"Playfair Display",serif;font-weight:400;font-size:19px;color:#D8C587;white-space:nowrap}
+.stack-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 0;font-size:15px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.stack-t s{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:0;text-decoration-color:#D8C587;text-decoration-thickness:2px}
+.stack-t.you{opacity:1;padding:10px 0 28px;font-weight:600;color:#F5F0E6}
+.stack-t.you b{font-family:"Playfair Display",serif;font-weight:400;font-size:30px;letter-spacing:0;color:#D8C587}
+@media(max-width:600px){.pcard{padding:26px 26px 30px}.stack li{gap:14px;font-size:15px}.stack li b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -398,7 +412,7 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
     <div class="inc">
       <div><h3>Strategy</h3><ul><li>Business audit and your personal 90-day plan</li><li>Your ideal client and an offer they want</li><li>Weekly review of your key numbers on a simple scorecard</li></ul></div>
       <div><h3>Marketing</h3><ul><li>A lead funnel that captures new clients</li><li>Facebook and Instagram ads, starting at $5 a day, paid by you directly</li><li>A Reels plan for free, organic leads</li><li>Weekly ad review and adjustments</li></ul></div>
-      <div><h3>AI messaging</h3><ul><li>PRISM AI replies to new texts and DMs for 90 days</li><li>Joy, your AI assistant for new client messages</li><li>Dash, your AI business strategist</li><li class="fine">Requires Phorest or Zenoti. Features depend on your usage allowances</li></ul></div>
+      <div><h3>AI messaging</h3><ul><li>PRISM Full AI + Voice for all 90 days, our top plan</li><li>Joy, your AI assistant for new client messages</li><li>Dash, your AI business strategist</li><li class="fine">Requires Phorest or Zenoti. Features depend on your usage allowances</li></ul></div>
       <div><h3>Retention</h3><ul><li>Follow-up sequences for new clients</li><li>Rebooking and win-back campaigns</li><li>Guest experience standards</li></ul></div>
       <div><h3>Team</h3><ul><li>Your VA or front desk can join every call at no extra cost</li><li>Training for whoever will own the system</li><li>Checklists for daily and weekly tasks</li><li>Scripts for the objections you hear all the time</li></ul></div>
       <div><h3>Support</h3><ul><li>12 live calls, Mondays at 10:00 a.m. CT, all recorded</li><li>Your team is welcome on every call</li><li>Access to every recording</li><li>Private Skool community, answers within 48 business hours</li></ul></div>
@@ -420,16 +434,22 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
   <div class="wrap pwrap">
     <div class="phead">
       <div class="lab">Your investment</div>
+      <div class="was">Total value <s>$4,950</s></div>
       <div class="amt">$1,997</div>
+      <div class="save">You save $2,953</div>
       <div class="klarna">Pay in full, or over time with Klarna</div>
     </div>
     <div class="pcard">
-      <ul class="pinc">
-        <li>90 days of coaching, building it together</li>
-        <li>90 days of PRISM access</li>
-        <li>Team training, and your VA or front desk joins every call free</li>
-        <li>Weekly accountability on 12 live calls</li>
+      <div class="stack-h">Everything you get</div>
+      <ul class="stack">
+        <li><span>12 weeks of live group coaching with me</span><b>$2,397</b></li>
+        <li><span>90 days of PRISM Full AI + Voice, our top plan</span><b>$1,191</b></li>
+        <li><span>Business audit and your personal 90-day plan</span><b>$597</b></li>
+        <li><span>Lead funnel, ads and follow-up campaigns, built with you</span><b>$468</b></li>
+        <li><span>Team training, checklists and scripts. Your VA or front desk joins free</span><b>$297</b></li>
       </ul>
+      <div class="stack-t"><span>Total value</span><s>$4,950</s></div>
+      <div class="stack-t you"><span>Your investment</span><b>$1,997</b></div>
       <a class="btn pbtn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
       <p class="pmeta">Starts Monday, January 11 &#183; Limited to 10 businesses &#183; For salons on Phorest or Zenoti</p>
     </div>
@@ -461,7 +481,7 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
       <details><summary>What if I miss a call?</summary><p>Every call is recorded. Watch the replay within 48 hours and post your questions in the Skool community. You'll get an answer within 48 business hours.</p></details>
       <details><summary>Can I pay over time?</summary><p>Yes. Choose Klarna at checkout to split your payment into smaller payments. Klarna approves you at checkout and sets the schedule.</p></details>
       <details><summary>Is ad spend included?</summary><p>No. Ads start at $5 a day and you pay Facebook and Instagram directly, so you always own your ad account and see every dollar.</p></details>
-      <details><summary>What is PRISM?</summary><p>PRISM is the AI that answers your new texts and DMs. It includes Joy, your assistant for new client messages, and Dash, your AI business strategist. You get 90 days of access inside the program. It requires Phorest or Zenoti, and features depend on your usage allowances.</p></details>
+      <details><summary>What is PRISM?</summary><p>PRISM is the AI that answers your new texts and DMs. It includes Joy, your assistant for new client messages, and Dash, your AI business strategist. You get 90 days of PRISM Full AI + Voice, our top plan, while you are in the program. After Day 90 you choose the plan that fits. It requires Phorest or Zenoti, and features depend on your usage allowances.</p></details>
       <details><summary>Can my team come to the calls?</summary><p>Yes, at no extra cost. Bring whoever will own this role for you, your virtual assistant or your front desk. The more they hear firsthand, the less you have to train them yourself.</p></details>
       <details><summary>Do I need a virtual assistant already?</summary><p>No. We train whoever will run the system with you, a virtual assistant or your front desk team. If you hire a VA, their wages aren't included.</p></details>
       <details><summary>What happens if my system isn't built by Day 90?</summary><p>If you showed up to at least 10 of 12 calls (or watched the replays within 48 hours) and did your checklists, I keep working with you at no extra coaching cost for up to 30 more days.</p></details>
