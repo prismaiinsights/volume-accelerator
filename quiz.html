@@ -99,16 +99,16 @@ footer a,.fine a{color:var(--gold)}
 
       <section class="step on" id="s-intro">
         <div class="center">
-          <h2 tabindex="-1">Find out in six quick questions</h2>
+          <h2 tabindex="-1">Find out in eight quick questions</h2>
           <p class="soft">Answer honestly. You'll see whether The Volume Accelerator fits your salon right now, and what to work on if it doesn't yet.</p>
-          <div class="meta"><span>6 questions</span><span>About 2 minutes</span><span>Works with the tools you already use</span></div>
+          <div class="meta"><span>8 questions</span><span>About 2 minutes</span><span>Works with the tools you already use</span></div>
           <button class="btn wine" type="button" id="start">Start the quiz</button>
         </div>
       </section>
 
       <section class="step" id="s-q">
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <div class="kick" id="qnum">Question 1 of 6</div>
+        <div class="kick" id="qnum">Question 1 of 8</div>
         <h2 id="qtext" tabindex="-1"></h2>
         <p class="soft" id="qhelp"></p>
         <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
@@ -145,18 +145,22 @@ footer a,.fine a{color:var(--gold)}
 (function(){
   var STRIPE = "https://buy.stripe.com/cNidR94MSgv86vve1RcV20p";
   var Q = [
-    {id:"tools", q:"Where do your client messages and numbers live right now?", help:"Texts, DMs, bookings, sales. Be honest.",
-     o:[["one","Mostly in one system"],["few","Spread across a few apps"],["scattered","All over the place, plus my head and my phone"]]},
-    {id:"team", q:"Who works in your business besides you?", help:"Count stylists, front desk and assistants.",
-     o:[["solo","It's just me"],["small","1 to 3 people"],["mid","4 to 9 people"],["large","10 or more"]]},
+    {id:"source", q:"Where do most of your new clients come from right now?", help:"Pick the biggest one.",
+     o:[["referrals","Word of mouth and referrals"],["social","Instagram, Facebook or TikTok"],["ads","Paid ads"],["search","Walk-ins or Google search"],["notsure","Honestly, I'm not sure"]]},
+    {id:"owner", q:"Once your marketing system is built, who could run it day to day?", help:"A manager, coordinator, front desk or virtual assistant all count. I train them too.",
+     o:[["manager","My manager or coordinator"],["desk","My front desk or a virtual assistant"],["hire","Just me for now, but I'd bring someone in"],["none","No one, and I don't plan to add anyone"]]},
     {id:"problem", q:"What's holding your bookings back the most?", help:"Pick the one that bugs you most.",
      o:[["empty","Open spots in the book I can't fill"],["slip","New inquiries slip through or get slow replies"],["rebook","Clients don't come back as often as they should"],["unknown","I can't tell which marketing actually works"]]},
-    {id:"ads", q:"How much can you set aside for ads each month?", help:"Ad money goes to Meta or Google, not to the program.",
-     o:[["none","I'm not ready to spend on ads"],["under500","Under $500"],["mid","$500 to $1,000"],["high","More than $1,000"]]},
-    {id:"website", q:"If your website needs changes to turn visitors into bookings, will you make them?", help:"",
-     o:[["yes","Yes, whatever it takes"],["maybe","Maybe, depends on the cost"],["no","No, my website stays as it is"]]},
-    {id:"timing", q:"When do you want to start?", help:"The next group starts Monday, January 11.",
-     o:[["now","January 11. I'm ready now"],["later","Later this year"],["exploring","I'm just looking for now"]]}
+    {id:"time", q:"How much time could you and your team give this each week for 90 days?", help:"That's the weekly call plus a little homework. Your team can share it.",
+     o:[["under1","Less than 1 hour"],["one","1 to 2 hours"],["three","3 to 4 hours"],["five","5 hours or more"]]},
+    {id:"tech", q:"How do you feel about tech and setup?", help:"No wrong answer here. This is the part I walk you through.",
+     o:[["help","I'll need help with every step"],["okay","I can figure it out with some guidance"],["good","I'm comfortable with it"]]},
+    {id:"ads", q:"Are you willing to put a monthly budget toward ads?", help:"Ad money goes to Meta or Google, not to the program. We set a number that fits your salon.",
+     o:[["yes","Yes"],["show","Yes, once I see where it would go"],["no","No, I don't want to spend on ads"]]},
+    {id:"change", q:"Are you open to changing how things work, like your website, booking or follow-up?", help:"You won't have to figure it out alone.",
+     o:[["yes","Yes, let's do it"],["help","Yes, if someone shows me how"],["no","I'd rather keep things the way they are"]]},
+    {id:"invest", q:"When do you want to invest in growing your business?", help:"The next group starts Monday, January 11.",
+     o:[["now","Now. I'm ready for January 11"],["soon","In the next few months"],["exploring","I'm just exploring for now"]]}
   ];
   var A = {}, i = 0;
   var $ = function(id){return document.getElementById(id)};
@@ -204,33 +208,39 @@ footer a,.fine a{color:var(--gold)}
 
   function score(){
     var no = [];
-    if (A.team === "solo") no.push("team");
-    if (A.ads === "none") no.push("ads");
-    if (A.website === "no") no.push("website");
+    if (A.owner === "none") no.push("owner");
+    if (A.time === "under1") no.push("time");
+    if (A.ads === "no") no.push("ads");
+    if (A.change === "no") no.push("change");
     if (no.length) return {r:"notyet", why:no};
-    var gaps = [];
-    if (A.website === "maybe") gaps.push("website");
-    if (A.timing !== "now") gaps.push("timing");
-    return gaps.length ? {r:"almost", why:gaps} : {r:"ready", why:[]};
+    return {r: A.invest === "now" ? "ready" : "almost", why:[]};
   }
 
+  var EMAIL = "info@jenniferjadealvarez.com";
   var PROBLEM = {
     empty:"You said open spots in your book are the biggest problem. Filling the book is what this whole program is built around.",
-    slip:"You said new inquiries slip through. A fast reply is one of the cheapest fixes in any salon, and most owners are surprised how much it changes.",
+    slip:"You said new inquiries slip through. A fast reply is one of the easiest fixes in any salon, and we'll set it up so it happens without you.",
     rebook:"You said clients don't come back often enough. Repeat visits are where the profit is, so it's one of the first places we look.",
-    unknown:"You said you can't tell which marketing works. Once you can see your numbers, every decision gets easier."
+    unknown:"You said you can't tell which marketing works. PRISM shows you where your clients come from, so every decision gets easier."
   };
+  function gaps(){
+    var g = [PROBLEM[A.problem]];
+    if (A.source === "notsure") g.push("You're not sure where new clients come from. We'll track it, so you can see what's working and stop paying for what isn't.");
+    if (A.owner === "hire") g.push("Right now marketing sits with you. We'll map out who to hand it to, so it doesn't stay on your plate.");
+    if (A.tech === "help" || A.tech === "okay") g.push("You'd like help with the setup. That's exactly what I'm here for. I walk you and your team through every step, so nothing gets set up alone.");
+    if (A.change === "help") g.push("You're open to changes if someone shows you how. That's my job. We'll take them one at a time.");
+    if (A.ads === "show") g.push("You want to see where ad money would go before you spend it. Good. We'll build the plan and a budget that fits your salon first.");
+    return g.filter(Boolean);
+  }
   var NOT = {
-    team:"This program works through your team. Right now it would put more on your plate, not less.",
+    owner:"This program builds a system your team runs. Without someone to hand it to, it would land right back on you, and you're busy enough.",
+    time:"The 90 days need at least an hour or two a week from you or your team. When your schedule opens up, this will fit much better.",
     ads:"Growing in 90 days takes some money for ads. When you're ready for that step, this will make a lot more sense.",
-    website:"Ads only pay off when your website turns visitors into bookings. If updating it isn't on the table right now, wait on this one."
-  };
-  var ALMOST = {
-    website:"You weren't sure about website changes. Most salons need a few so ads turn into bookings, so decide that before you start.",
-    timing:"You'd rather not start on January 11. That's fine. Keep an eye on your inbox and I'll let you know what's coming next."
+    change:"Growth means changing a few things, like how you follow up or book clients. If that's not on the table right now, it's better to wait."
   };
 
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+  function list(a){ return '<ul class="why">' + a.map(function(w){return "<li>" + w + "</li>"}).join("") + '</ul>'; }
 
   function renderResult(s, name){
     var hi = name ? esc(name) + ", " : "";
@@ -238,23 +248,22 @@ footer a,.fine a{color:var(--gold)}
     if (s.r === "ready"){
       h += '<span class="badge">Your result: Ready</span>';
       h += '<h2 tabindex="-1">' + hi + 'you\'re ready.</h2>';
-      h += '<p>You have a team, and you\'re willing to put money into ads and your website. That\'s exactly who The Volume Accelerator is built for.</p>';
-      h += '<p class="note">' + PROBLEM[A.problem] + '</p>';
+      h += '<p>You have someone who can run your marketing once it\'s built, the time to put in, and you\'re ready to invest. That\'s exactly who The Volume Accelerator is built for.</p>';
+      h += '<p>Here\'s what we\'d work on together:</p>' + list(gaps());
       h += '<p>We start Monday, January 11, and there are only 10 spots.</p>';
       h += '<div class="actions"><a class="btn wine" href="' + STRIPE + '" rel="noopener">Reserve your spot</a><a class="btn" href="/">See the 90-day plan</a></div>';
     } else if (s.r === "almost"){
       h += '<span class="badge">Your result: Close</span>';
       h += '<h2 tabindex="-1">' + hi + 'you\'re close.</h2>';
-      h += '<p>You have a team in place, and you\'re willing to invest. A couple of things to think about first:</p>';
-      h += '<ul class="why">' + s.why.map(function(w){return "<li>" + ALMOST[w] + "</li>"}).join("") + '</ul>';
-      h += '<p class="note">' + PROBLEM[A.problem] + '</p>';
-      h += '<div class="actions"><a class="btn wine" href="/">See what\'s inside the Accelerator</a></div>';
+      h += '<p>The pieces are in place. The only question is timing. Here\'s what we\'d work on together:</p>' + list(gaps());
+      h += '<p>Every month you wait is another month of open spots and clients who don\'t come back. If you\'re on the fence, message me and we\'ll talk through what it could look like for your salon.</p>';
+      h += '<div class="actions"><a class="btn wine" href="/">See what\'s inside</a><a class="btn" href="mailto:' + EMAIL + '?subject=Volume%20Accelerator%20question">Message me</a></div>';
     } else {
       h += '<span class="badge">Your result: Not yet</span>';
       h += '<h2 tabindex="-1">' + hi + 'not quite yet, and that\'s okay.</h2>';
-      h += '<p>Here\'s what I\'d want in place before you join:</p>';
-      h += '<ul class="why">' + s.why.map(function(w){return "<li>" + NOT[w] + "</li>"}).join("") + '</ul>';
-      h += '<p>You\'re on my list now, so I\'ll send you ideas you can use today. When things change, come back and take the quiz again.</p>';
+      h += '<p>Here\'s what I\'d want in place before you join:</p>' + list(s.why.map(function(w){return NOT[w]}));
+      h += '<p>You\'re on my list now, so I\'ll send you ideas you can use in your salon right away. Think I read this wrong? Message me and let\'s talk.</p>';
+      h += '<div class="actions"><a class="btn" href="mailto:' + EMAIL + '?subject=Volume%20Accelerator%20question">Message me</a></div>';
     }
     h += '<div class="sig">Jennifer</div>';
     $("s-result").innerHTML = h;
