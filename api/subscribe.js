@@ -48,29 +48,45 @@ module.exports = async function handler(req, res) {
     "User-Agent": "Volume Accelerator Quiz"
   };
 
-  // 1. Create or update the subscriber.
+  // Segment IDs. Tolerates values pasted with extra URL bits like "?backTo=...".
+  const segId = v => {
+    const t = String(v || "").split("?")[0].split("/").pop().trim();
+    const m = t.match(/[a-f0-9]{24}/i);
+    return m ? m[0] : t;
+  };
+  const segs = {
+    ready: segId(process.env.FLODESK_SEGMENT_READY),
+    almost: segId(process.env.FLODESK_SEGMENT_ALMOST),
+    notyet: segId(process.env.FLODESK_SEGMENT_NOTYET)
+  };
+  const segmentIds = [segId(process.env.FLODESK_SEGMENT_ALL), segs[result]]
+    .filter((s, i, a) => s && a.indexOf(s) === i);
+
+  // 1. Create or update the subscriber, adding segments in the same call.
   const sub = { email };
   if (firstName) sub.first_name = firstName;
-  const r1 = await fetch(API + "/subscribers", { method: "POST", headers, body: JSON.stringify(sub) });
+  if (segmentIds.length) sub.segment_ids = segmentIds;
+  let r1 = await fetch(API + "/subscribers", { method: "POST", headers, body: JSON.stringify(sub) });
+  let segStatus = segmentIds.length ? r1.status : "none";
+  if (!r1.ok && segmentIds.length) {
+    // Segments may be the problem. Save the person anyway, then report it.
+    console.error("Flodesk subscriber+segments error", r1.status, await r1.text().catch(() => ""));
+    delete sub.segment_ids;
+    r1 = await fetch(API + "/subscribers", { method: "POST", headers, body: JSON.stringify(sub) });
+  }
   if (!r1.ok) {
     console.error("Flodesk subscriber error", r1.status, await r1.text().catch(() => ""));
     return res.status(502).json({ ok: false, error: "flodesk_subscriber" });
   }
+  const saved = await r1.json().catch(() => ({}));
 
-  // 2. Add them to the segments.
-  const segs = {
-    ready: process.env.FLODESK_SEGMENT_READY,
-    almost: process.env.FLODESK_SEGMENT_ALMOST,
-    notyet: process.env.FLODESK_SEGMENT_NOTYET
-  };
-  const segmentIds = [process.env.FLODESK_SEGMENT_ALL, segs[result]]
-    .map(s => (s || "").trim())
-    .filter((s, i, a) => s && a.indexOf(s) === i);
-  if (segmentIds.length) {
-    const r2 = await fetch(API + "/subscribers/" + encodeURIComponent(email) + "/segments", {
+  // 2. Make sure an existing subscriber is in the segments too (by subscriber id).
+  if (segmentIds.length && saved && saved.id) {
+    const r2 = await fetch(API + "/subscribers/" + encodeURIComponent(saved.id) + "/segments", {
       method: "POST", headers, body: JSON.stringify({ segment_ids: segmentIds })
     });
-    if (!r2.ok) console.error("Flodesk segment error", r2.status, await r2.text().catch(() => ""));
+    segStatus = segStatus + "/" + r2.status;
+    if (!r2.ok) console.error("Flodesk segment error", r2.status, segmentIds.join(","), await r2.text().catch(() => ""));
   }
 
   // 3. Save quiz answers as custom fields. Best effort: skipped quietly if Flodesk refuses.
@@ -86,5 +102,5 @@ module.exports = async function handler(req, res) {
     console.warn("Flodesk custom fields skipped", e && e.message);
   }
 
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, segments: segStatus });
 };
