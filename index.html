@@ -273,7 +273,9 @@ nav{border-bottom-color:rgba(216,197,135,.35)}
 .brand{flex:none}
 nav .btn{white-space:nowrap;flex:none}
 .links{gap:18px}
-@media(max-width:1180px){.links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:1180px){nav .wrap{flex-wrap:wrap;row-gap:6px}nav .btn{margin-left:auto}.links{display:flex !important;order:3;width:100%;margin-left:0;gap:20px;font-size:13px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px}.links a{flex:none}.links::-webkit-scrollbar{display:none}}
+.links a.navquiz{color:var(--goldb);opacity:1;font-weight:600}
+@media(max-width:600px){.links a.navquiz{order:-1}}
 footer .wrap{align-items:center}
 footer .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:#D8C587;text-decoration:none}
@@ -313,6 +315,7 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
       <a href="#included">What's included</a>
       <a href="#investment">Investment</a>
       <a href="#faq">Questions</a>
+      <a class="navquiz" href="/quiz">Take the quiz</a>
     </div>
     <a class="btn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
   </div>
