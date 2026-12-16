@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your salon ready to grow in 90 days? | The Volume Accelerator</title>
+<meta name="description" content="A free 2-minute quiz for salon and spa owners. Find out if your salon is ready for The Volume Accelerator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Brand: Oxblood #4C080C, Antique Ivory #F5F0E6, Champagne #E6DFCF, Charcoal #1E1B1C, Champagne Gold #D8C587
+   Type: Playfair Display + Montserrat. Matches the Volume Accelerator page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F0E6,#1E1B1C);
+--ink:light-dark(#1E1B1C,#F5F0E6);
+--soft:light-dark(#4f494a,#cfc8bb);
+--wine:#4C080C;--wine2:#5c0d12;--on:#F5F0E6;
+--gold:light-dark(#4C080C,#D8C587);--goldb:#D8C587;
+--sand:light-dark(#E6DFCF,#282425);
+--card:light-dark(#ffffff,#262223);
+--rule:light-dark(#d3cab9,#3d3738);
+--foil:linear-gradient(100deg,#cbb672 0%,#ece0b6 30%,#d8c587 52%,#f1e8c8 74%,#c9b36c 100%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 14px}
+a{color:inherit}
+nav{background:var(--wine);color:var(--on);border-bottom:1px solid color-mix(in srgb,var(--goldb) 35%,transparent)}
+nav .in{max-width:1180px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center}
+.brand{font-family:"Playfair Display",serif;font-size:21px;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand i{color:var(--goldb)}
+main{flex:1;display:flex;flex-direction:column}
+.hero{background:radial-gradient(120% 90% at 50% 0%,var(--wine2),var(--wine) 70%);color:var(--on);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(90px,12vw,130px);text-align:center}
+.hero .lab{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldb)}
+.hero h1{font-size:clamp(34px,5.6vw,60px);margin:12px auto 0;max-width:18ch}
+.hero h1 i{font-weight:500;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 .06em .08em}
+.stage{max-width:680px;width:calc(100% - 32px);margin:calc(-1 * clamp(64px,9vw,96px)) auto 56px;position:relative}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--goldb) 55%,transparent);outline:1px solid color-mix(in srgb,var(--goldb) 30%,transparent);outline-offset:5px;border-radius:16px;padding:clamp(26px,5vw,48px);box-shadow:0 18px 40px rgba(30,27,28,.12)}
+.step{display:none}
+.step.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step.on{animation:none}}
+.kick{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.card h2{font-size:clamp(26px,3.6vw,34px);margin-bottom:12px}
+.card h2:focus{outline:none}
+.soft{color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:14px;color:var(--soft);margin:18px 0 26px}
+.meta span::before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:var(--goldb);margin-right:9px;vertical-align:2px}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;background:#D8C587;color:#1E1B1C;font:600 15px Montserrat,system-ui,sans-serif;letter-spacing:.03em;text-decoration:none;border:0;border-radius:6px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:background .2s}
+.btn:hover{background:#e3d49f}
+.btn:focus-visible,.opt:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--goldb);outline-offset:3px}
+.btn.wine{background:var(--wine);color:var(--on)}
+.btn.wine:hover{background:var(--wine2)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.bar{height:4px;background:var(--sand);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--foil);transition:width .35s ease}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;min-height:58px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:10px;font:500 16px/1.4 Montserrat,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.opt::before{content:"";flex:none;width:12px;height:12px;transform:rotate(45deg);border:1px solid var(--goldb)}
+.opt:hover{border-color:var(--goldb);background:color-mix(in srgb,var(--goldb) 8%,transparent)}
+.opt[aria-pressed=true]{border-color:var(--goldb);background:color-mix(in srgb,var(--goldb) 16%,transparent)}
+.opt[aria-pressed=true]::before{background:var(--foil)}
+.back{margin-top:20px;background:none;border:0;color:var(--soft);font:500 14px Montserrat,system-ui,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
+input[type=text],input[type=email]{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Montserrat,system-ui,sans-serif}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#a3262d;font-size:14px;min-height:20px;margin:10px 0 0}
+.fine{font-size:13px;color:var(--soft);margin:14px 0 0}
+.res .badge{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:var(--wine);color:var(--goldb);margin-bottom:16px}
+.res h2{font-size:clamp(30px,4.4vw,42px)}
+.res .why{list-style:none;padding:0;margin:18px 0}
+.res .why li{position:relative;padding-left:24px;margin-bottom:12px}
+.res .why li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;transform:rotate(45deg);background:var(--goldb)}
+.res .note{border-left:2px solid var(--goldb);padding:4px 0 4px 16px;font-family:"Playfair Display",serif;font-style:italic;font-size:19px;margin:22px 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sig{margin-top:26px;font-family:"Playfair Display",serif;font-style:italic;font-size:20px;color:var(--gold)}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:0 16px 32px}
+footer a,.fine a{color:var(--gold)}
+@media(max-width:600px){.actions .btn{width:100%}.opt{padding:14px 16px}}
+
+/* stacked logo */
+.brand{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.02;white-space:nowrap}
+.brand i{display:block;padding-right:.08em}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a></div></nav>
+
+<main>
+  <header class="hero">
+    <div class="lab">Free 2-minute quiz</div>
+    <h1>Is your salon ready to grow in <i>90 days?</i></h1>
+  </header>
+
+  <div class="stage">
+    <div class="card" id="card">
+
+      <section class="step on" id="s-intro">
+        <div class="center">
+          <h2 tabindex="-1">Find out in six quick questions</h2>
+          <p class="soft">Answer honestly. You'll see whether The Volume Accelerator fits your salon right now, and what to work on if it doesn't yet.</p>
+          <div class="meta"><span>6 questions</span><span>About 2 minutes</span><span>Works with the tools you already use</span></div>
+          <button class="btn wine" type="button" id="start">Start the quiz</button>
+        </div>
+      </section>
+
+      <section class="step" id="s-q">
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="kick" id="qnum">Question 1 of 6</div>
+        <h2 id="qtext" tabindex="-1"></h2>
+        <p class="soft" id="qhelp"></p>
+        <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+        <button class="back" type="button" id="back">Back</button>
+      </section>
+
+      <section class="step" id="s-contact">
+        <div class="bar" aria-hidden="true"><i style="width:100%"></i></div>
+        <div class="kick">Last step</div>
+        <h2 tabindex="-1">Where should I send your results?</h2>
+        <p class="soft">Your results show up on the next screen. I'll also send you a few ideas you can use in your salon this week.</p>
+        <form id="form" novalidate>
+          <label for="fn">First name</label>
+          <input type="text" id="fn" name="first_name" autocomplete="given-name" required maxlength="60">
+          <label for="em">Email</label>
+          <input type="email" id="em" name="email" autocomplete="email" required maxlength="254">
+          <div class="hp" aria-hidden="true"><label for="co">Company</label><input type="text" id="co" name="company" tabindex="-1" autocomplete="off"></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn wine" type="submit" id="go">Show my results</button>
+          <p class="fine">You'll get emails from Jennifer Alvarez. Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</p>
+        </form>
+        <button class="back" type="button" id="back2">Back</button>
+      </section>
+
+      <section class="step res" id="s-result" aria-live="polite"></section>
+
+    </div>
+  </div>
+</main>
+
+<footer>The Volume Accelerator &#183; PRISM AI Insights&#8482; &#183; <a href="/terms">Terms</a> &#183; <a href="/privacy">Privacy</a><br>&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</footer>
+
+<script>
+(function(){
+  var STRIPE = "https://buy.stripe.com/cNidR94MSgv86vve1RcV20p";
+  var Q = [
+    {id:"tools", q:"Where do your client messages and numbers live right now?", help:"Texts, DMs, bookings, sales. Be honest.",
+     o:[["one","Mostly in one system"],["few","Spread across a few apps"],["scattered","All over the place, plus my head and my phone"]]},
+    {id:"team", q:"Who works in your business besides you?", help:"Count stylists, front desk and assistants.",
+     o:[["solo","It's just me"],["small","1 to 3 people"],["mid","4 to 9 people"],["large","10 or more"]]},
+    {id:"problem", q:"What's holding your bookings back the most?", help:"Pick the one that bugs you most.",
+     o:[["empty","Open spots in the book I can't fill"],["slip","New inquiries slip through or get slow replies"],["rebook","Clients don't come back as often as they should"],["unknown","I can't tell which marketing actually works"]]},
+    {id:"ads", q:"How much can you set aside for ads each month?", help:"Ad money goes to Meta or Google, not to the program.",
+     o:[["none","I'm not ready to spend on ads"],["under500","Under $500"],["mid","$500 to $1,000"],["high","More than $1,000"]]},
+    {id:"website", q:"If your website needs changes to turn visitors into bookings, will you make them?", help:"",
+     o:[["yes","Yes, whatever it takes"],["maybe","Maybe, depends on the cost"],["no","No, my website stays as it is"]]},
+    {id:"timing", q:"When do you want to start?", help:"The next group starts Monday, January 11.",
+     o:[["now","January 11. I'm ready now"],["later","Later this year"],["exploring","I'm just looking for now"]]}
+  ];
+  var A = {}, i = 0;
+  var $ = function(id){return document.getElementById(id)};
+
+  function show(id){
+    var s = document.querySelectorAll(".step");
+    for (var k=0;k<s.length;k++) s[k].classList.remove("on");
+    $(id).classList.add("on");
+    var h = $(id).querySelector("h2");
+    if (h) h.focus({preventScroll:true});
+    var top = $("card").getBoundingClientRect().top;
+    if (top < 0) window.scrollTo({top: window.scrollY + top - 24, behavior:"smooth"});
+  }
+
+  function renderQ(){
+    var q = Q[i];
+    $("qnum").textContent = "Question " + (i+1) + " of " + Q.length;
+    $("qtext").textContent = q.q;
+    $("qhelp").textContent = q.help;
+    $("qhelp").style.display = q.help ? "" : "none";
+    $("bar").style.width = (i / Q.length * 100) + "%";
+    var box = $("opts"); box.innerHTML = "";
+    q.o.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = o[1];
+      b.setAttribute("aria-pressed", A[q.id] === o[0] ? "true" : "false");
+      b.addEventListener("click", function(){
+        A[q.id] = o[0];
+        var all = box.querySelectorAll(".opt");
+        for (var k=0;k<all.length;k++) all[k].setAttribute("aria-pressed","false");
+        b.setAttribute("aria-pressed","true");
+        setTimeout(next, 220);
+      });
+      box.appendChild(b);
+    });
+    show("s-q");
+  }
+  function next(){ if (i < Q.length-1){ i++; renderQ(); } else { show("s-contact"); } }
+
+  $("start").addEventListener("click", function(){ i = 0; renderQ(); });
+  $("back").addEventListener("click", function(){ if (i === 0) show("s-intro"); else { i--; renderQ(); } });
+  $("back2").addEventListener("click", function(){ i = Q.length-1; renderQ(); });
+
+  function label(id){ var q = Q.filter(function(x){return x.id===id})[0]; var o = q.o.filter(function(x){return x[0]===A[id]})[0]; return o ? o[1] : ""; }
+
+  function score(){
+    var no = [];
+    if (A.team === "solo") no.push("team");
+    if (A.ads === "none") no.push("ads");
+    if (A.website === "no") no.push("website");
+    if (no.length) return {r:"notyet", why:no};
+    var gaps = [];
+    if (A.website === "maybe") gaps.push("website");
+    if (A.timing !== "now") gaps.push("timing");
+    return gaps.length ? {r:"almost", why:gaps} : {r:"ready", why:[]};
+  }
+
+  var PROBLEM = {
+    empty:"You said open spots in your book are the biggest problem. Filling the book is what this whole program is built around.",
+    slip:"You said new inquiries slip through. A fast reply is one of the cheapest fixes in any salon, and most owners are surprised how much it changes.",
+    rebook:"You said clients don't come back often enough. Repeat visits are where the profit is, so it's one of the first places we look.",
+    unknown:"You said you can't tell which marketing works. Once you can see your numbers, every decision gets easier."
+  };
+  var NOT = {
+    team:"This program works through your team. Right now it would put more on your plate, not less.",
+    ads:"Growing in 90 days takes some money for ads. When you're ready for that step, this will make a lot more sense.",
+    website:"Ads only pay off when your website turns visitors into bookings. If updating it isn't on the table right now, wait on this one."
+  };
+  var ALMOST = {
+    website:"You weren't sure about website changes. Most salons need a few so ads turn into bookings, so decide that before you start.",
+    timing:"You'd rather not start on January 11. That's fine. Keep an eye on your inbox and I'll let you know what's coming next."
+  };
+
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+
+  function renderResult(s, name){
+    var hi = name ? esc(name) + ", " : "";
+    var h = "";
+    if (s.r === "ready"){
+      h += '<span class="badge">Your result: Ready</span>';
+      h += '<h2 tabindex="-1">' + hi + 'you\'re ready.</h2>';
+      h += '<p>You have a team, and you\'re willing to put money into ads and your website. That\'s exactly who The Volume Accelerator is built for.</p>';
+      h += '<p class="note">' + PROBLEM[A.problem] + '</p>';
+      h += '<p>We start Monday, January 11, and there are only 10 spots.</p>';
+      h += '<div class="actions"><a class="btn wine" href="' + STRIPE + '" rel="noopener">Reserve your spot</a><a class="btn" href="/">See the 90-day plan</a></div>';
+    } else if (s.r === "almost"){
+      h += '<span class="badge">Your result: Close</span>';
+      h += '<h2 tabindex="-1">' + hi + 'you\'re close.</h2>';
+      h += '<p>You have a team in place, and you\'re willing to invest. A couple of things to think about first:</p>';
+      h += '<ul class="why">' + s.why.map(function(w){return "<li>" + ALMOST[w] + "</li>"}).join("") + '</ul>';
+      h += '<p class="note">' + PROBLEM[A.problem] + '</p>';
+      h += '<div class="actions"><a class="btn wine" href="/">See what\'s inside the Accelerator</a></div>';
+    } else {
+      h += '<span class="badge">Your result: Not yet</span>';
+      h += '<h2 tabindex="-1">' + hi + 'not quite yet, and that\'s okay.</h2>';
+      h += '<p>Here\'s what I\'d want in place before you join:</p>';
+      h += '<ul class="why">' + s.why.map(function(w){return "<li>" + NOT[w] + "</li>"}).join("") + '</ul>';
+      h += '<p>You\'re on my list now, so I\'ll send you ideas you can use today. When things change, come back and take the quiz again.</p>';
+    }
+    h += '<div class="sig">Jennifer</div>';
+    $("s-result").innerHTML = h;
+    show("s-result");
+  }
+
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var fn = $("fn").value.trim(), em = $("em").value.trim();
+    if (!fn){ $("err").textContent = "Please add your first name."; $("fn").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ $("err").textContent = "Please check your email address."; $("em").focus(); return; }
+    $("err").textContent = "";
+    var s = score();
+    var btn = $("go"); btn.disabled = true; btn.textContent = "One moment...";
+    var answers = {}; Q.forEach(function(q){ answers[q.id] = label(q.id); });
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
+    fetch("/api/subscribe", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({first_name:fn, email:em, result:s.r, answers:answers, company:$("co").value}),
+      signal: ctrl ? ctrl.signal : undefined
+    }).catch(function(){}).then(function(){
+      clearTimeout(t);
+      btn.disabled = false; btn.textContent = "Show my results";
+      renderResult(s, fn);
+    });
+  });
+})();
+</script>
+</body>
+</html>

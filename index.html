@@ -3,132 +3,544 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms and Conditions | The Volume Accelerator</title>
-<meta name="description" content="Terms and conditions for The Volume Accelerator coaching program.">
-<meta name="robots" content="noindex">
+<title>The Volume Accelerator</title>
+<meta name="claude:search" content="A landing page for a 90-day, done-with-you growth program, starting January 11, for salon and spa owners. It explains who the program is for, the three-phase roadmap, what is included, the weekly call format, the promise and the price, with buttons to reserve a spot. Oxblood, antique ivory, charcoal and champagne gold with Playfair Display headings, rounded framed cards and gold rules, like a polished editorial brochure or sales page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F0E6,#1E1B1C);--ink:light-dark(#1E1B1C,#F5F0E6);--soft:light-dark(#4f494a,#cfc8bb);--wine:#4C080C;--wine2:#5c0d12;--on:#F5F0E6;--gold:light-dark(#4C080C,#D8C587);--goldb:#D8C587;--card:light-dark(#ffffff,#262223);--rule:light-dark(#d3cab9,#3d3738)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Montserrat,system-ui,sans-serif}
-a{color:var(--gold)}
-a:focus-visible{outline:2px solid var(--goldb);outline-offset:3px}
-.top{background:var(--wine);color:var(--on);border-bottom:1px solid color-mix(in srgb,var(--goldb) 35%,transparent)}
-.top .in{max-width:1180px;margin:0 auto;padding:12px max(5vw,16px)}
-.brand{font-family:"Playfair Display",serif;font-size:21px;font-weight:600;text-decoration:none;color:var(--on)}
+/* VOICE polished, warm, faithful, editorial, quietly confident (Jennifer Alvarez brand board)
+   IDEA the program's own brochure: oxblood cover, antique ivory pages, champagne gold rules
+   PICTURE the 90-day track: three phases on one timeline, what goes live when, 12 Monday calls
+   COLOUR Heritage Oxblood #4C080C, Antique Ivory #F5F0E6, Champagne #E6DFCF, Charcoal #1E1B1C, Champagne Gold #D8C587
+   TYPE Playfair Display (italic primary) + Symphony script accent + Montserrat
+   LAYOUT nav, title across the top with the track beneath; sections in two columns, stacked on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F0E6,#1E1B1C);
+--ink:light-dark(#1E1B1C,#F5F0E6);
+--soft:light-dark(#4f494a,#cfc8bb);
+--wine:#4C080C;
+--wine2:#5c0d12;
+--char:#1E1B1C;
+--on:#F5F0E6;
+--gold:light-dark(#4C080C,#D8C587);
+--goldb:#D8C587;
+--sand:light-dark(#E6DFCF,#282425);
+--card:light-dark(#ffffff,#262223);
+--rule:light-dark(#d3cab9,#3d3738)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
+h3{font-size:26px;margin-bottom:8px}
+p{margin:0 0 14px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.lab{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:10px}
+.lede{font-size:17px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:var(--goldb);color:#1E1B1C;font-weight:600;font-size:15px;text-decoration:none;border-radius:2px;transition:background .2s}
+.btn:hover{background:#e3d49f}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--goldb);outline-offset:3px}
+.ghost{background:transparent;color:var(--on);border:1px solid color-mix(in srgb,var(--on) 45%,transparent)}
+.ghost:hover{background:color-mix(in srgb,var(--on) 10%,transparent)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:var(--on);border-bottom:1px solid color-mix(in srgb,var(--goldb) 35%,transparent)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-family:"Playfair Display",serif;font-size:22px;font-weight:600;text-decoration:none;white-space:nowrap}
 .brand i{color:var(--goldb)}
-.hero{background:radial-gradient(120% 90% at 50% 0%,var(--wine2),var(--wine) 70%);color:var(--on);padding:clamp(32px,5vw,60px) max(5vw,16px) clamp(80px,10vw,110px);text-align:center}
-.hero .lab{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldb)}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
-.hero h1{font-size:clamp(34px,5vw,54px);margin-top:10px}
-.hero p{margin:12px 0 0;opacity:.85;font-size:14px}
-.doc{max-width:780px;width:calc(100% - 32px);margin:calc(-1 * clamp(56px,7vw,76px)) auto 56px;background:var(--card);border:1px solid color-mix(in srgb,var(--goldb) 55%,transparent);outline:1px solid color-mix(in srgb,var(--goldb) 30%,transparent);outline-offset:5px;border-radius:16px;padding:clamp(26px,5vw,52px);position:relative}
-.doc h2{font-size:24px;margin:34px 0 10px}
-.doc h2:first-child{margin-top:0}
-.doc p{margin:0 0 14px}
-.doc ul{margin:0 0 14px;padding-left:22px}
-.doc li{margin-bottom:6px}
-.doc .lead{font-size:17px;color:var(--soft)}
-.doc .box{border-left:2px solid var(--goldb);padding:6px 0 6px 18px;margin:16px 0;font-family:"Playfair Display",serif;font-style:italic;font-size:18px}
-footer{background:#1E1B1C;color:rgba(245,240,230,.75);font-size:13px;padding:24px max(5vw,16px);border-top:1px solid rgba(216,197,135,.3)}
-footer .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.links a{text-decoration:none;opacity:.85;white-space:nowrap}
+.links a:hover{opacity:1}
+nav .btn{min-height:40px;padding:8px 18px;font-size:14px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 50% 0%,var(--wine2),var(--wine) 70%);color:var(--on)}
+.hero .by{font-size:14px;color:var(--goldb);margin-bottom:14px}
+.hero h1{font-size:clamp(46px,7.4vw,88px);line-height:.98}
+.hero h1 i{color:#D8C587;font-weight:500}
+.hero .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:#D8C587;margin:16px 0 12px}
+.hero .sub{max-width:60ch;font-size:17px;opacity:.9}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.seats{font-size:14px;opacity:.8;margin-top:12px;text-align:right}
+/* track */
+.track{margin-top:52px}
+.tl{position:relative;height:70px;margin:0 6px 20px}
+.rail{position:absolute;left:0;right:0;top:14px;height:1px;background:linear-gradient(90deg,rgba(216,197,135,.25),#D8C587 50%,rgba(216,197,135,.25))}
+.tl .dot{position:absolute;top:11px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--wine);border:1px solid #D8C587}
+.tl .mk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.tl .mk::before{content:"";width:14px;height:14px;margin-top:7px;transform:rotate(45deg);background:var(--foil);box-shadow:0 0 0 4px var(--wine2)}
+.tl .mk span{font-size:13px;color:#D8C587;white-space:nowrap;letter-spacing:.02em;margin-bottom:-8px}
+.tl .mk small{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:#D8C587;white-space:nowrap}
+.tl .mk:first-of-type{transform:translateX(-7px);align-items:flex-start}
+.tl .mk:last-of-type{transform:translateX(calc(-100% + 7px));align-items:flex-end}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ph{display:flex;flex-direction:column;text-align:center;padding:30px 26px 26px;background:rgba(245,240,230,.045);border:1px solid rgba(216,197,135,.45);outline:1px solid rgba(216,197,135,.2);outline-offset:-8px}
+.ph .rn{font-family:"Playfair Display",serif;font-size:58px;font-weight:500;line-height:1}
+.ph .d{font-size:13px;color:#D8C587;margin:10px 0 4px;letter-spacing:.04em}
+.ph h3{font-size:34px;font-weight:500;margin:0 0 16px}
+.ph ul{list-style:none;margin:0 auto;padding:16px 0 0;display:grid;gap:9px;border-top:1px solid rgba(216,197,135,.3);width:100%}
+.ph li{font-size:15px;opacity:.92}
+.ph .out{margin-top:auto;padding-top:20px;font-family:"Playfair Display",serif;font-style:italic;font-size:21px;line-height:1.3;color:#D8C587}
+.ph .out::before{content:"";display:block;width:7px;height:7px;margin:0 auto 14px;transform:rotate(45deg);border:1px solid #D8C587}
+.callcap{text-align:center;font-family:"Playfair Display",serif;font-style:italic;font-size:19px;color:#D8C587;margin:22px 0 0}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.checks li{padding:14px 0 14px 34px;border-bottom:1px solid var(--rule);position:relative;font-size:17px}
+.checks li:first-child{border-top:1px solid var(--rule)}
+.checks li::before{content:"";position:absolute;left:4px;top:21px;width:14px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.notfit{margin-top:22px;padding:18px 20px;background:var(--sand);font-size:15px}
+.notfit b{display:block;font-family:"Playfair Display",serif;font-size:21px;margin-bottom:4px}
+.pull{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(24px,2.6vw,30px);line-height:1.25;color:var(--gold);margin-top:24px}
+.sand{background:var(--sand)}
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px;margin-top:34px}
+.inc h3{padding-bottom:8px;border-bottom:1px solid var(--gold);margin-bottom:12px}
+.inc ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.inc li{padding-left:18px;position:relative}
+.inc li::before{content:"";position:absolute;left:0;top:.8em;width:9px;height:1px;background:var(--gold)}
+.fine{font-size:13px;color:var(--soft)}
+.bring{margin-top:22px;padding:clamp(22px,3.5vw,34px) clamp(22px,4vw,40px);background:var(--wine);color:var(--on);border:1px solid color-mix(in srgb,var(--goldb) 50%,transparent);outline:1px solid color-mix(in srgb,var(--goldb) 25%,transparent);outline-offset:-8px}
+.bring h3{font-size:clamp(26px,3vw,32px);font-weight:500;color:#D8C587;margin-bottom:10px}
+.bring p{margin:0;max-width:72ch;opacity:.92}
+.callbox{--c1:light-dark(#D8C587,#D8C587);--c2:light-dark(#4C080C,#F5F0E6);--c3:light-dark(#1E1B1C,#8f7d45);--c4:light-dark(#E6DFCF,#5e1216);display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:28px;padding:clamp(24px,4vw,44px);background:var(--card);border:1px solid var(--rule);outline:1px solid color-mix(in srgb,var(--gold) 35%,transparent);outline-offset:-8px}
+.ring svg{width:100%;height:auto;display:block}
+.ring .dn{font-family:"Playfair Display",serif;font-size:46px;font-weight:500;fill:var(--ink)}
+.ring .dl{font-size:12px;fill:var(--soft);letter-spacing:.06em}
+.callbox h3{font-size:30px;font-weight:500;margin-bottom:6px}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:12px 72px minmax(0,1fr);gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.agenda li:last-child{border-bottom:0}
+.agenda i{width:10px;height:10px;transform:rotate(45deg) translateY(-1px)}
+.agenda b{font-family:"Playfair Display",serif;font-size:34px;font-weight:500;line-height:1;white-space:nowrap;color:var(--gold)}
+.agenda b small{font-family:Montserrat,sans-serif;font-size:13px;color:var(--soft)}
+.agenda strong{display:block;font-weight:600;font-size:16px}
+.agenda span{display:block;font-size:15px;color:var(--soft)}
+.agenda em{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:2px}
+.walk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.walk div{background:var(--card);border:1px solid var(--rule);padding:18px 18px 16px;font-size:16px}
+.walk div b{display:block;font-family:"Playfair Display",serif;font-size:22px;margin-bottom:2px}
+.promise{border:1px solid var(--gold);padding:clamp(24px,4vw,44px);text-align:center;max-width:900px;margin:0 auto;background:var(--card)}
+.promise .big{font-family:"Playfair Display",serif;font-size:clamp(24px,2.8vw,32px);line-height:1.25;margin:6px 0 16px}
+.price{background:var(--wine);color:var(--on)}
+.price .two{align-items:center}
+.amt{font-family:"Playfair Display",serif;font-size:clamp(72px,11vw,128px);line-height:.9;color:#D8C587}
+.price .lab{color:var(--goldb)}
+.price p{opacity:.9}
+.after{width:100%;border-collapse:collapse;font-size:15px}
+.after th{text-align:left;font-weight:500;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--goldb) 35%,transparent)}
+.after td{text-align:right;padding:12px 0 12px 12px;border-bottom:1px solid color-mix(in srgb,var(--goldb) 35%,transparent);font-family:"Playfair Display",serif;font-size:21px;color:#D8C587;white-space:nowrap}
+.after caption{text-align:left;font-size:14px;color:var(--goldb);font-weight:600;padding-bottom:6px}
+.price .fine{color:color-mix(in srgb,var(--on) 70%,transparent);margin-top:12px}
+.faq details{border-bottom:1px solid var(--rule);padding:4px 0}
+.faq details:first-of-type{border-top:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font-family:"Playfair Display",serif;font-size:23px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;color:var(--gold);font-family:Montserrat,sans-serif;font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--soft);max-width:70ch}
+.close{background:radial-gradient(120% 120% at 50% 100%,var(--wine2),var(--wine) 70%);color:var(--on);text-align:center}
+.close h2{font-size:clamp(36px,5.4vw,62px)}
+.close .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:26px;color:#D8C587;margin-bottom:26px}
+footer{background:var(--wine);color:color-mix(in srgb,var(--on) 70%,transparent);font-size:13px;padding:22px max(5vw,16px);border-top:1px solid color-mix(in srgb,var(--goldb) 30%,transparent)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* luxe finish */
+:root{--foil:linear-gradient(100deg,#cbb672 0%,#ece0b6 30%,#d8c587 52%,#f1e8c8 74%,#c9b36c 100%);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+.hero h1 i,.ph .rn,.amt,.close h2 i{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-weight:500;letter-spacing:-.015em}
+.hero h1 i{padding-right:.08em}
+.framed{position:relative;overflow:hidden;isolation:isolate}
+.framed::before,.framed::after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(216,197,135,.4);z-index:0}
+.framed::before{inset:14px}
+.framed::after{inset:20px;border-color:rgba(216,197,135,.2)}
+.framed>.wrap{position:relative;z-index:1}
+.hero{background:var(--grain),radial-gradient(120% 90% at 50% 0%,var(--wine2),var(--wine) 70%)}
+.close{background:var(--grain),radial-gradient(120% 120% at 50% 100%,var(--wine2),var(--wine) 70%)}
+.price{background:var(--grain),var(--wine)}
+.mono{position:absolute;right:-2vw;top:-8%;font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:clamp(380px,52vw,720px);line-height:1;color:#D8C587;opacity:.06;z-index:0;pointer-events:none;user-select:none}
+.lab{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-style:italic;font-size:20px;font-weight:500;letter-spacing:.01em}
+.lab::before{content:"";width:32px;height:1px;background:currentColor;flex:none}
+.promise .lab{justify-content:center}
+.promise .lab::after{content:"";width:32px;height:1px;background:currentColor}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--goldb);max-width:240px;margin:0 auto 22px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.orn span{width:9px;height:9px;transform:rotate(45deg);border:1px solid currentColor;flex:none}
+h2{font-weight:500}
+.btn{background:#D8C587;box-shadow:0 1px 2px rgba(0,0,0,.2);letter-spacing:.03em;position:relative;overflow:hidden}
+.btn:hover{background:#e3d49f}
+.ghost{background:transparent;box-shadow:none}
+.ghost:hover{background:rgba(245,240,230,.08)}
+.walk div,.inc>div{background:var(--card)}
+.walk div{box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent)}
+.inc>div{padding:22px 22px 18px;border:1px solid var(--rule)}
+.promise{outline:1px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:-9px;padding:clamp(32px,5vw,52px) clamp(24px,5vw,56px) clamp(26px,4vw,40px)}
+.sand{background:var(--grain),var(--sand)}
+.after td{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.checks li::before{left:6px;top:22px;width:8px;height:8px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 25%,transparent);transform:rotate(45deg)}
+.faq summary:hover{color:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .top>div{animation:rise .9s ease-out both}
+.hero .top>div+div{animation-delay:.15s}
+@media(max-width:600px){.framed::before{inset:7px}.framed::after{inset:11px}.mono{font-size:320px;right:-12vw;top:-2%}.inc>div{padding:18px 16px 14px}}
+@media(prefers-reduced-motion:reduce){.hero .top>div{animation:none}}
+@media(max-width:900px){.links{display:none}nav .btn{margin-left:auto}.top{grid-template-columns:1fr}.ctas{justify-content:flex-start}.seats{text-align:left}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.two{grid-template-columns:1fr}.walk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.phases{grid-template-columns:1fr}.ph{padding:26px 18px 22px}.inc,.walk{grid-template-columns:1fr}.callbox{grid-template-columns:1fr;justify-items:center}.ring{width:200px}.callbox>div:last-child{width:100%}.agenda li{grid-template-columns:12px 60px minmax(0,1fr);gap:10px}.agenda b{font-size:28px}.brand{font-size:19px}nav .btn{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* brand board: Jennifer Alvarez 2027 */
+h1,h2,h3{font-weight:500;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-size:24px}
+.hero h1{font-size:clamp(42px,6.4vw,78px);line-height:1.02;font-weight:400}
+.hero h1 i{font-weight:400}
+.hero .tag{font-family:Symphony,"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:#D8C587;margin:14px 0 6px}
+.pillars{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#E6DFCF;margin-bottom:18px}
+.brand{font-size:20px;font-weight:500}
+.lab{font-size:18px;font-weight:400}
+.ph .rn{font-size:50px;font-weight:400}
+.ph h3{font-size:30px}
+.ph .out{font-size:18px}
+.tl .mk small{font-size:14px}
+.callcap{font-size:17px}
+.pull{font-size:clamp(21px,2.3vw,26px)}
+.notfit b{font-size:19px;font-weight:500}
+.walk div b{font-size:20px;font-weight:500}
+.promise .big{font-size:clamp(21px,2.4vw,27px);font-style:italic}
+.amt{font-size:clamp(64px,9.5vw,112px);font-weight:400}
+.after td{font-size:19px}
+.faq summary{font-size:20px;font-weight:500}
+.close h2{font-size:clamp(34px,4.8vw,56px);font-weight:400}
+.close .tag{font-size:22px;color:#E6DFCF}
+.agenda b{font-size:30px}
+.ring .dn{font-size:40px}
+.callbox h3{font-size:26px}
+.bring{background:var(--char);border-color:rgba(216,197,135,.45)}
+.bring h3{font-size:clamp(23px,2.6vw,28px);color:#D8C587}
+footer{background:var(--char)}
+nav{border-bottom-color:rgba(216,197,135,.35)}
+.ph,.callbox,.bring,.walk div,.inc>div,.promise,.notfit{border-radius:16px}
+.btn{border-radius:6px}
+.framed::before{border-radius:22px}
+.framed::after{border-radius:16px}
+.inc>div{border-color:var(--rule)}
+.inc h3{border-bottom-color:#D8C587}
+.inc li::before{background:#D8C587;height:2px}
+.agenda i[style*="--c4"]{box-shadow:0 0 0 1px #c9bfa9}
+.mono{color:#D8C587;opacity:.07}
+@media(max-width:600px){.agenda b{font-size:26px}.pillars{letter-spacing:.12em}}
+.notfit ul{margin:6px 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.notfit li{position:relative;padding-left:18px}
+.notfit li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--gold)}
+.notfit p{margin:0;color:var(--soft)}
+.klarna{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;color:#D8C587;margin-top:22px;padding-top:16px;border-top:1px solid rgba(216,197,135,.35);max-width:46ch}
+.amt{line-height:1.05}
+.pwrap{max-width:820px;margin:0 auto}
+.phead{text-align:center}
+.phead .lab{justify-content:center}
+.phead .lab::after{content:"";width:32px;height:1px;background:currentColor;flex:none}
+.phead .amt{display:inline-block;font-size:clamp(60px,8.5vw,100px);line-height:1.3;padding:.08em .12em .1em;margin-top:6px;overflow:visible}
+.phead .klarna{margin:14px auto 0;padding:0;border:0;max-width:none;font-size:clamp(18px,2vw,21px)}
+.pcard{margin-top:34px;padding:clamp(24px,4vw,40px) clamp(22px,4vw,48px);border:1px solid rgba(216,197,135,.45);outline:1px solid rgba(216,197,135,.2);outline-offset:-8px;border-radius:16px;background:rgba(245,240,230,.04)}
+.pinc{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.pinc li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;opacity:.92}
+.pinc li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;transform:rotate(45deg);background:#D8C587}
+.pbtn{width:100%}
+.pmeta{font-size:13px;opacity:.75;margin:14px 0 0;text-align:center}
+.pafter{margin-top:48px}
+.pafter .after caption{padding-bottom:10px}
+.pafter .fine{text-align:left}
+@media(max-width:600px){.pinc{grid-template-columns:1fr}}
+.phead .was{margin-top:18px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,230,.75)}
+.phead .was s{font-family:"Playfair Display",serif;font-size:26px;letter-spacing:0;text-transform:none;margin-left:8px;color:rgba(245,240,230,.7);text-decoration-thickness:2px;text-decoration-color:#D8C587}
+.phead .save{display:inline-block;margin-top:6px;padding:6px 16px;border:1px solid rgba(216,197,135,.5);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D8C587}
+.phead .save{display:table;margin:6px auto 0}
+.stack-h{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#D8C587;margin-bottom:6px}
+.stack{list-style:none;margin:0;padding:0}
+.stack li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0 14px 22px;border-bottom:1px solid rgba(216,197,135,.2);position:relative;font-size:16px}
+.stack li::before{content:"";position:absolute;left:0;top:1.35em;width:7px;height:7px;transform:rotate(45deg);background:#D8C587}
+.stack li b{font-family:"Playfair Display",serif;font-weight:400;font-size:19px;color:#D8C587;white-space:nowrap}
+.stack-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 0;font-size:15px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.stack-t s{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:0;text-decoration-color:#D8C587;text-decoration-thickness:2px}
+.stack-t.you{opacity:1;padding:10px 0 28px;font-weight:600;color:#F5F0E6}
+.stack-t.you b{font-family:"Playfair Display",serif;font-weight:400;font-size:30px;letter-spacing:0;color:#D8C587}
+@media(max-width:600px){.pcard{padding:26px 26px 30px}.stack li{gap:14px;font-size:15px}.stack li b{font-size:17px}}
+/* fixes: foil glyphs not clipped, roomy nav, footer links */
+.hero h1 i,.close h2 i{display:inline-block;padding:0 .16em .16em .04em;margin:0 -.12em -.16em -.04em;line-height:1.15}
+.brand{flex:none}
+nav .btn{white-space:nowrap;flex:none}
+.links{gap:18px}
+@media(max-width:1180px){.links{display:none}nav .btn{margin-left:auto}}
+footer .wrap{align-items:center}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:#D8C587;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
+/* hover pop on boxes */
+@media (hover:hover){
+.ph,.inc>div,.walk div,.notfit,.callbox,.bring,.pcard,.promise{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background-color .3s ease}
+.ph:hover{transform:translateY(-6px);border-color:#D8C587;background-color:rgba(245,240,230,.08);box-shadow:0 18px 36px rgba(0,0,0,.35),0 0 0 1px rgba(216,197,135,.55)}
+.inc>div:hover,.notfit:hover{transform:translateY(-6px);border-color:var(--goldb);box-shadow:0 16px 34px rgba(30,27,28,.14),0 0 0 1px var(--goldb)}
+.walk div:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--goldb),0 16px 34px rgba(30,27,28,.14)}
+.callbox:hover,.promise:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,28,.14),0 0 0 1px var(--goldb)}
+.bring:hover,.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35),0 0 0 1px rgba(216,197,135,.6)}
+}
+@media (prefers-reduced-motion:reduce){.ph:hover,.inc>div:hover,.notfit:hover,.walk div:hover,.callbox:hover,.promise:hover,.bring:hover,.pcard:hover{transform:none}}
 
 /* stacked logo */
 .brand{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.02;white-space:nowrap}
 .brand i{display:block;padding-right:.08em}
+
+/* quiz links */
+.qlink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--gold);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s}
+.qlink:hover{text-decoration-color:currentColor}
+.hero .qlink,.close .qlink{color:#D8C587}
+.hero .qlink{display:block;text-align:right}
+.close .qlink{margin-top:8px}
+@media(max-width:900px){.hero .qlink{text-align:left}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a></div></div>
-<header class="hero">
-  <div class="lab">PRISM AI Insights&#8482;</div>
-  <h1>Terms and Conditions</h1>
-  <p>Last updated December 16, 2026</p>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">The Volume <i>Accelerator</i></a>
+    <div class="links">
+      <a href="#for-you">Who it's for</a>
+      <a href="#how">How I help</a>
+      <a href="#included">What's included</a>
+      <a href="#investment">Investment</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="btn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
+  </div>
+</nav>
+
+<header class="hero band framed" id="top">
+  <div class="mono" aria-hidden="true">V</div>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="by">For salon and spa owners. Works alongside the tools you already use</div>
+        <h1>The Volume <i>Accelerator</i></h1>
+        <div class="tag">The 90-Day Business Accelerator</div>
+        <div class="pillars">Strategy. Implementation. Accountability.</div>
+        <p class="sub">More clients. More repeat visits. More time back. In 90 days we build your marketing, your follow-up and your client systems together, then train your team to run them so the business stops depending on you for everything.</p>
+      </div>
+      <div>
+        <div class="ctas">
+          <a class="btn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
+          <a class="btn ghost" href="#how">See the 90 days</a>
+        </div>
+        <div class="seats">Next cohort starts Monday, January 11<br>Limited to 10 businesses</div>
+        <a class="qlink" href="/quiz">Not sure it's the right fit? Take the 2-minute quiz</a>
+      </div>
+    </div>
+
+    <div class="track" aria-label="The 90-day roadmap">
+      <div class="tl" aria-hidden="true">
+        <div class="rail"></div>
+        <i class="dot" style="left:4.167%"></i><i class="dot" style="left:12.500%"></i><i class="dot" style="left:20.833%"></i><i class="dot" style="left:29.167%"></i><i class="dot" style="left:37.500%"></i><i class="dot" style="left:45.833%"></i><i class="dot" style="left:54.167%"></i><i class="dot" style="left:62.500%"></i><i class="dot" style="left:70.833%"></i><i class="dot" style="left:79.167%"></i><i class="dot" style="left:87.500%"></i><i class="dot" style="left:95.833%"></i>
+        <div class="mk" style="left:0"><span>Day 1</span><small>Jan 11</small></div>
+        <div class="mk" style="left:33.333%"><span>Day 30</span><small>Feb 9</small></div>
+        <div class="mk" style="left:66.667%"><span>Day 60</span><small>Mar 11</small></div>
+        <div class="mk" style="left:100%"><span>Day 90</span><small>Apr 10</small></div>
+      </div>
+      <div class="phases">
+        <div class="ph">
+          <div class="rn">I</div>
+          <div class="d">Days 1 to 30</div>
+          <h3>Build</h3>
+          <ul><li>Business audit and 90-day plan</li><li>Your ideal client and offer</li><li>Lead funnel set up</li></ul>
+          <div class="out">A business ready to catch new clients.</div>
+        </div>
+        <div class="ph">
+          <div class="rn">II</div>
+          <div class="d">Days 31 to 60</div>
+          <h3>Activate</h3>
+          <ul><li>Facebook and Instagram ads on</li><li>PRISM AI answering texts and DMs</li><li>Follow-up and rebooking running</li></ul>
+          <div class="out">A system that brings clients in and keeps them.</div>
+        </div>
+        <div class="ph">
+          <div class="rn">III</div>
+          <div class="d">Days 61 to 90</div>
+          <h3>Optimize</h3>
+          <ul><li>Your team trained</li><li>Daily and weekly checklists</li><li>A review of your numbers</li></ul>
+          <div class="out">A business that runs with less of you.</div>
+        </div>
+      </div>
+      <p class="callcap">Plus 12 live calls, every Monday at 10:00 a.m. CT, January 11 to March 29. All recorded.</p>
+    </div>
+    </div>
+  </div>
 </header>
-<main class="doc">
 
-<p class="lead">These terms explain what you get when you join The Volume Accelerator, what you agree to, and what happens if things don't go to plan. Please read them before you pay. By reserving your spot, you agree to them.</p>
+<section class="band" id="for-you">
+  <div class="wrap two">
+    <div>
+      <div class="lab">Is this for you?</div>
+      <h2>You're still behind the chair. And you're still running everything else.</h2>
+      <p class="lede">You do the services, answer DMs between clients, post when you remember and handle the schedule at night. Your team is good, but almost everything still runs through you. You know the salon could grow. You just don't have a plan for how, or the hours to sit down and figure it out.</p>
+      <p class="lede">That's not a you problem. It's a missing system. And you don't need to be good with tech to build one. We set it up together on the calls, one step at a time.</p>
+      <p class="pull">Stop guessing. Build a system that shows you.</p>
+    </div>
+    <div>
+      <ul class="checks">
+        <li>You're still behind the chair most days, and the business gets whatever time is left.</li>
+        <li>You wear all the hats: owner, service provider, marketer, front desk and the one who fixes everything.</li>
+        <li>Tech isn't your thing. Ads, funnels and AI sound great, but you don't know where to start.</li>
+        <li>Your team could take more off your plate, but nothing is written down for them to follow.</li>
+        <li>You want more clients and more repeat visits, but there's no clear plan to get there.</li>
+        <li>Your client messages and numbers are spread across too many apps, and you want them in one place.</li>
+      </ul>
+      <div class="notfit"><b>This isn't for you if</b>
+        <ul>
+          <li>You don't have a team to hand the work to, like a VA or front desk.</li>
+          <li>You're not willing to invest in paid ads. They start at $5 a day.</li>
+          <li>You're not willing to make the website updates growth takes today.</li>
+          <li>You want someone to do it all while you stay out of it.</li>
+        </ul>
+        <p>This is done with you. You show up to the calls, finish your checklists, and we build it side by side.</p>
+        <a class="qlink" href="/quiz">Not sure where you land? Take the 2-minute quiz</a></div>
+    </div>
+  </div>
+</section>
 
-<h2>1. Who we are</h2>
-<p>The Volume Accelerator is a coaching program run by Jennifer Alvarez and offered by PRISM AI Insights&#8482; ("we," "us" or "our"). You can reach us anytime at <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a>.</p>
+<section class="band sand" id="how">
+  <div class="wrap">
+    <div class="lab">How I help</div>
+    <h2>We build it together. Then your team runs it.</h2>
+    <p class="lede">Most programs hand you a course and wish you luck. Here, every week we build one real piece of your business on the call, then you leave with the steps to finish it. By Day 90 your funnel, ads, follow-up and AI messaging are running, and a virtual assistant or your front desk knows how to keep them going.</p>
+    <div class="callbox">
+      <div class="ring"><svg viewBox="0 0 200 200" role="img" aria-label="A 60-minute call split into 5, 20, 25 and 10 minutes"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c1)" stroke-width="24" stroke-dasharray="38.89 502.65" stroke-dashoffset="0.00"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c2)" stroke-width="24" stroke-dasharray="164.55 502.65" stroke-dashoffset="-41.89"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c3)" stroke-width="24" stroke-dasharray="206.44 502.65" stroke-dashoffset="-209.44"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c4)" stroke-width="24" stroke-dasharray="80.78 502.65" stroke-dashoffset="-418.88"/></g><text x="100" y="104" text-anchor="middle" class="dn">60</text><text x="100" y="126" text-anchor="middle" class="dl">minutes</text></svg></div>
+      <div>
+        <h3>Inside every Monday call</h3>
+        <ol class="agenda"><li><i style="background:var(--c1)"></i><b>5<small> min</small></b><div><strong>Wins and numbers</strong><span>We start with what worked last week and look at your scorecard.</span><em>Minutes 0 to 5</em></div></li><li><i style="background:var(--c2)"></i><b>20<small> min</small></b><div><strong>Teach the week's strategy</strong><span>One clear lesson you can use in your salon right away.</span><em>Minutes 5 to 25</em></div></li><li><i style="background:var(--c3)"></i><b>25<small> min</small></b><div><strong>Build it together</strong><span>We set it up live on the call, so you leave with it done or almost done.</span><em>Minutes 25 to 50</em></div></li><li><i style="background:var(--c4)"></i><b>10<small> min</small></b><div><strong>Questions and next steps</strong><span>Your questions answered and your action steps for the week.</span><em>Minutes 50 to 60</em></div></li></ol>
+      </div>
+    </div>
+    <p class="fine" style="margin-top:10px">Can't make it live? Watch the recording, then ask in the community.</p>
+    <div class="bring">
+      <div class="orn" aria-hidden="true" style="color:var(--gold);margin:0 0 14px;max-width:120px"><span></span></div>
+      <h3>Bring your team to the calls. No extra cost.</h3>
+      <p>Whoever is going to own this for you, your virtual assistant or your front desk, can join every Monday call with you. They hear the plan straight from me, learn the system while we build it, and you don't have to repeat everything later.</p>
+    </div>
 
-<h2>2. What you're joining</h2>
-<p>The Volume Accelerator is a 90-day group coaching program for salon and spa owners. It starts Monday, January 11, 2027 and is limited to 10 businesses. It includes:</p>
-<ul>
-<li>12 live group calls on Mondays at 10:00 a.m. Central Time, January 11 to March 29, 2027, with recordings of every call</li>
-<li>A business audit and your personal 90-day plan</li>
-<li>Coaching and guidance as you build your lead funnel, ads, follow-up and team checklists</li>
-<li>90 days of PRISM Full AI + Voice</li>
-<li>Access to our private Skool community, with answers within 48 business hours</li>
-<li>Your virtual assistant or front desk team can join the calls at no extra cost</li>
-</ul>
-<p>We may adjust lesson order, examples or tools during the program when it helps the group. The core of what's listed above stays the same.</p>
+    <div class="lab" style="margin-top:44px">What you walk away with</div>
+    <div class="walk">
+      <div><b>A clear plan</b>for growing your salon, written for your business.</div>
+      <div><b>A working lead funnel</b>that catches new clients for you.</div>
+      <div><b>Ads and follow-up</b>running, not sitting on a to-do list.</div>
+      <div><b>AI replies</b>to new texts and DMs, even while you're behind the chair.</div>
+      <div><b>A trained team</b>with checklists for daily and weekly tasks.</div>
+      <div><b>A simple scorecard</b>of the few numbers that tell you what's working.</div>
+    </div>
+  </div>
+</section>
 
-<h2>3. Price and payment</h2>
-<p>The price is $1,997. You can pay in full through our checkout, which is processed by Stripe, or pay over time with Klarna. If you choose Klarna, your payment plan is between you and Klarna, and Klarna's own terms apply to it. Your spot is confirmed once payment goes through.</p>
+<section class="band" id="included">
+  <div class="wrap">
+    <div class="lab">Everything included</div>
+    <h2>What you get</h2>
+    <div class="inc">
+      <div><h3>Strategy</h3><ul><li>Business audit and your personal 90-day plan</li><li>Your ideal client and an offer they want</li><li>Weekly review of your key numbers on a simple scorecard</li></ul></div>
+      <div><h3>Marketing</h3><ul><li>A lead funnel that captures new clients</li><li>Facebook and Instagram ads, starting at $5 a day, paid by you directly</li><li>A Reels plan for free, organic leads</li><li>Weekly ad review and adjustments</li></ul></div>
+      <div><h3>AI messaging</h3><ul><li>PRISM Full AI + Voice for all 90 days, our top plan</li><li>Joy, your AI assistant for new client messages</li><li>Dash, your AI business strategist</li><li class="fine">Works alongside your CRM and tools, so your messages and data live in one place. Features depend on your usage allowances</li></ul></div>
+      <div><h3>Retention</h3><ul><li>Follow-up sequences for new clients</li><li>Rebooking and win-back campaigns</li><li>Guest experience standards</li></ul></div>
+      <div><h3>Team</h3><ul><li>Your VA or front desk can join every call at no extra cost</li><li>Training for whoever will own the system</li><li>Checklists for daily and weekly tasks</li><li>Scripts for the objections you hear all the time</li></ul></div>
+      <div><h3>Support</h3><ul><li>12 live calls, Mondays at 10:00 a.m. CT, all recorded</li><li>Your team is welcome on every call</li><li>Access to every recording</li><li>Private Skool community, answers within 48 business hours</li></ul></div>
+    </div>
+  </div>
+</section>
 
-<h2>4. No refunds</h2>
-<p>All sales are final. Spots are limited and we start building your system with you right away, so we don't offer refunds once you've paid. That includes if you stop attending, fall behind or decide not to finish. Instead of a refund, you're protected by our promise in section 5.</p>
+<section class="band sand">
+  <div class="promise">
+    <div class="orn" aria-hidden="true" style="color:var(--gold)"><span></span></div>
+    <div class="lab">My promise to you</div>
+    <div class="big">This is done with you, not done for you. I teach and guide you on every call. You and your team do the work between calls.</div>
+    <p>Come to at least 10 of the 12 calls (or watch the replay within 48 hours), finish every weekly checklist and complete the action steps we agree on. If you've done your part and your system still isn't finished by Day 90, I'll keep coaching you for up to 30 more days at no extra cost.</p>
+    <p class="fine" style="margin:0">That extra time is coaching and support, not me building it for you. Want it done for you? Ask me about done-for-you setup for an added fee. This promise doesn't cover revenue, client counts or ad results.</p>
+  </div>
+</section>
 
-<h2>5. Our promise to you</h2>
-<p>The Volume Accelerator is done with you, not done for you. We teach, guide and build alongside you on the calls. You and your team are responsible for doing the work between calls.</p>
-<p>If you come to at least 10 of the 12 calls (or watch the replay within 48 hours), finish every weekly checklist and complete the action steps we agree on, and your system still isn't finished by Day 90, we'll keep coaching you for up to 30 more days at no extra cost.</p>
-<p>If you didn't meet those conditions, the promise doesn't apply. To use it, email <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a>. The extra time is coaching and support. It doesn't include us building your system for you, and it doesn't include a refund. It doesn't cover revenue, client counts or ad results.</p>
-<p>Done-for-you setup, where we build parts of your system for you, is a separate service available for an added fee. It's only included if we agree to it in writing.</p>
+<section class="band price" id="investment">
+  <div class="wrap pwrap">
+    <div class="phead">
+      <div class="lab">Your investment</div>
+      <div class="was">Total value <s>$4,950</s></div>
+      <div class="amt">$1,997</div>
+      <div class="save">You save $2,953</div>
+      <div class="klarna">Pay in full, or over time with Klarna</div>
+    </div>
+    <div class="pcard">
+      <div class="stack-h">Everything you get</div>
+      <ul class="stack">
+        <li><span>12 weeks of live group coaching with me</span><b>$2,397</b></li>
+        <li><span>90 days of PRISM Full AI + Voice, our top plan</span><b>$1,191</b></li>
+        <li><span>Business audit and your personal 90-day plan</span><b>$597</b></li>
+        <li><span>Lead funnel, ads and follow-up campaigns, built with you</span><b>$468</b></li>
+        <li><span>Team training, checklists and scripts. Your VA or front desk joins free</span><b>$297</b></li>
+      </ul>
+      <div class="stack-t"><span>Total value</span><s>$4,950</s></div>
+      <div class="stack-t you"><span>Your investment</span><b>$1,997</b></div>
+      <a class="btn pbtn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
+      <p class="pmeta">Starts Monday, January 11 &#183; Limited to 10 businesses &#183; Works with the tools you already use</p>
+    </div>
+    <div class="pafter">
+      <table class="after">
+        <caption>After Day 90, if you want to keep going</caption>
+        <tbody>
+          <tr><th>PRISM Growth (texts, DMs, AI strategist)</th><td>$247 / month</td></tr>
+          <tr><th>PRISM Full AI + Voice</th><td>$397 / month</td></tr>
+          <tr><th>Monthly coaching extension</th><td>$799 / month</td></tr>
+          <tr><th>One-on-one session</th><td>$597</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Usage fees may apply to PRISM. Not included: ad spend, virtual assistant wages and third-party software.</p>
+    </div>
+  </div>
+</section>
 
-<h2>6. What's not included</h2>
-<ul>
-<li>Ad spend. You pay Facebook, Instagram or Google directly and you own your ad accounts.</li>
-<li>Wages for any virtual assistant or staff member.</li>
-<li>Third-party software, booking systems or apps you use in your business.</li>
-<li>PRISM usage fees beyond your plan's allowances.</li>
-</ul>
-<p>After Day 90, PRISM and coaching only continue if you choose a paid plan. Current prices are listed on the program page.</p>
+<section class="band" id="faq">
+  <div class="wrap two">
+    <div>
+      <div class="lab">Questions</div>
+      <h2>Good questions to ask before you join</h2>
+      <p class="lede">Still not sure if it's the right fit? Ask me. I'd rather you join knowing exactly what you're getting.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>Will this work with the software I already use?</summary><p>Yes. PRISM works alongside your CRM, booking software and the other tools you use, so your client conversations and your numbers end up in one place instead of five. Not sure about your setup? Message me before you sign up and we'll talk it through.</p></details>
+      <details><summary>How much time will this take each week?</summary><p>One hour on our Monday call, plus the action steps from that call. The first 60 days take the most of you because we're building. In the last 30 days the work moves to your team.</p></details>
+      <details><summary>What if I miss a call?</summary><p>Every call is recorded. Watch the replay within 48 hours and post your questions in the Skool community. You'll get an answer within 48 business hours.</p></details>
+      <details><summary>Can I pay over time?</summary><p>Yes. Choose Klarna at checkout to split your payment into smaller payments. Klarna approves you at checkout and sets the schedule.</p></details>
+      <details><summary>Is ad spend included?</summary><p>No. Ads start at $5 a day and you pay Facebook and Instagram directly, so you always own your ad account and see every dollar.</p></details>
+      <details><summary>What is PRISM?</summary><p>PRISM is the AI that answers your new texts and DMs. It includes Joy, your assistant for new client messages, and Dash, your AI business strategist. You get 90 days of PRISM Full AI + Voice, our top plan, while you are in the program. After Day 90 you choose the plan that fits. It works alongside your CRM and tools to bring your communication and data into one place. Features depend on your usage allowances.</p></details>
+      <details><summary>Can my team come to the calls?</summary><p>Yes, at no extra cost. Bring whoever will own this role for you, your virtual assistant or your front desk. The more they hear firsthand, the less you have to train them yourself.</p></details>
+      <details><summary>Do I need a virtual assistant already?</summary><p>No. We train whoever will run the system with you, a virtual assistant or your front desk team. If you hire a VA, their wages aren't included.</p></details>
+      <details><summary>What happens if my system isn't built by Day 90?</summary><p>That depends on whether you did your part. If you came to at least 10 of 12 calls (or watched the replays within 48 hours), finished every checklist and completed your action steps, I'll keep coaching you for up to 30 more days at no extra cost. That's coaching, not me building it for you. If you'd rather hand the work off, done-for-you setup is available for an added fee.</p></details>
+    </div>
+  </div>
+</section>
 
-<h2>7. Results</h2>
-<p>We'll give you a clear plan, real help and honest feedback. We can't promise any specific number of clients, bookings, revenue or ad results. Every salon is different, and your results depend on your effort, your team, your market, your budget and things outside anyone's control. Any examples or numbers we share are for illustration. They aren't a promise of what you'll get.</p>
+<section class="band close framed" id="reserve">
+  <div class="wrap">
+    <div class="orn" aria-hidden="true"><span></span></div>
+    <h2>Ready to stop <i>guessing?</i></h2>
+    <div class="tag">Build a system that shows you.</div>
+    <a class="btn" href="https://buy.stripe.com/cNidR94MSgv86vve1RcV20p" rel="noopener">Reserve your spot</a>
+    <p class="seats" style="text-align:center;margin-top:14px">Starts January 11 &#183; $1,997 &#183; 90 days &#183; 10 businesses per cohort &#183; Works with the tools you already use</p>
+    <a class="qlink" href="/quiz">Still deciding? Take the 2-minute quiz and see if you're ready</a>
+  </div>
+</section>
 
-<h2>8. Your part</h2>
-<ul>
-<li>Show up or watch the replays, and do the work we agree on.</li>
-<li>Give us accurate information about your business.</li>
-<li>Make sure your ads, texts, emails and client messages follow the laws and platform rules that apply to you, including getting permission before you text or email clients.</li>
-<li>Keep your account logins private and stay in charge of your own ad accounts and software.</li>
-</ul>
-
-<h2>9. Calls, recordings and the community</h2>
-<p>Calls are recorded and shared with members of your group. By joining, you agree to be recorded. Please don't share recordings, other members' information or what members share in the community outside the program. Be kind and respectful. We can remove anyone who harasses others or disrupts the group, and removal doesn't come with a refund.</p>
-<p>If we need to move a call, we'll let you know as early as we can and the call will still be recorded.</p>
-
-<h2>10. Confidentiality</h2>
-<p>This goes both ways.</p>
-<p><strong>What we keep private:</strong> your business information, numbers, client details and any logins or account access you share with us. We use them only to coach and support you, and we don't share them outside our team and the service providers who help us run the program.</p>
-<p><strong>What you keep private:</strong> other members' names, businesses, numbers and anything they share on calls or in the community, plus our recordings, checklists, scripts, templates and trainings. Please don't copy, post, record, screenshot or share any of it outside your own business.</p>
-<p>This applies during the program and after it ends. If someone breaks it, we may remove them from the program without a refund and take other steps to protect our members and our work.</p>
-
-<h2>11. Our materials</h2>
-<p>The checklists, scripts, templates, recordings and trainings are owned by PRISM AI Insights&#8482; and protected by copyright. You can use them in your own business, and your team can use them while working for you. You can't resell, republish or share them with other businesses.</p>
-
-<h2>12. PRISM</h2>
-<p>PRISM is software made by PRISM AI Insights&#8482;. Your use of PRISM is also covered by PRISM's own terms of service. Features depend on your plan and usage allowances.</p>
-
-<h2>13. Limits on our responsibility</h2>
-<p>We do our best to give you accurate, useful guidance, but you make the final decisions for your business. As far as the law allows, we aren't responsible for indirect losses such as lost profits or lost data, and our total responsibility to you for anything related to the program is limited to the amount you paid us for it.</p>
-
-<h2>14. Changes to these terms</h2>
-<p>We may update these terms from time to time. The date at the top shows the latest version. The terms that were posted when you paid apply to your enrollment.</p>
-
-<h2>15. Questions</h2>
-<p>Email <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a> and we'll get back to you.</p>
-</main>
-<footer><div class="in">
-  <span>&#169; 2026 PRISM AI Insights&#8482;. All rights reserved. The Volume Accelerator by Jennifer Alvarez.</span>
-  <span class="fl"><a href="/">Back to the program</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <span>The Volume Accelerator by Jennifer Alvarez &#183; PRISM AI Insights&#8482;</span>
+    <span class="flinks"><a href="https://www.prismaiinsights.com" rel="noopener">Learn about PRISM AI Insights</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
+    <p class="disc">Results vary. Every salon is different, and nothing on this page promises specific income, bookings or client numbers.</p>
+    <p class="disc">&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</p>
+  </div>
+</footer>
 </body>
 </html>
