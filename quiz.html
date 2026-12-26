@@ -143,7 +143,6 @@ footer a,.fine a{color:var(--gold)}
 
 <script>
 (function(){
-  var STRIPE = "https://buy.stripe.com/cNidR94MSgv86vve1RcV20p";
   var Q = [
     {id:"source", q:"Where do most of your new clients come from right now?", help:"Pick the biggest one.",
      o:[["referrals","Word of mouth and referrals"],["social","Instagram, Facebook or TikTok"],["ads","Paid ads"],["search","Walk-ins or Google search"],["notsure","Honestly, I'm not sure"]]},
@@ -159,8 +158,8 @@ footer a,.fine a{color:var(--gold)}
      o:[["yes","Yes"],["show","Yes, once I see where it would go"],["no","No, I don't want to spend on ads"]]},
     {id:"change", q:"Are you open to changing how things work, like your website, booking or follow-up?", help:"You won't have to figure it out alone.",
      o:[["yes","Yes, let's do it"],["help","Yes, if someone shows me how"],["no","I'd rather keep things the way they are"]]},
-    {id:"invest", q:"When do you want to invest in growing your business?", help:"The next group starts Monday, January 11.",
-     o:[["now","Now. I'm ready for January 11"],["soon","In the next few months"],["exploring","I'm just exploring for now"]]}
+    {id:"invest", q:"When do you want to invest in growing your business?", help:"The next group starts Monday, February 1.",
+     o:[["now","Now. I'm ready for February 1"],["soon","In the next few months"],["exploring","I'm just exploring for now"]]}
   ];
   var A = {}, i = 0;
   var $ = function(id){return document.getElementById(id)};
@@ -250,8 +249,8 @@ footer a,.fine a{color:var(--gold)}
       h += '<h2 tabindex="-1">' + hi + 'you\'re ready.</h2>';
       h += '<p>You have someone who can run your marketing once it\'s built, the time to put in, and you\'re ready to invest. That\'s exactly who The Volume Accelerator is built for.</p>';
       h += '<p>Here\'s what we\'d work on together:</p>' + list(gaps());
-      h += '<p>We start Monday, January 11, and there are only 10 spots.</p>';
-      h += '<div class="actions"><a class="btn wine" href="' + STRIPE + '" rel="noopener">Reserve your spot</a><a class="btn" href="/">See the 90-day plan</a></div>';
+      h += '<p>We start Monday, February 1, and there are only 10 spots. You\'re on the waitlist now, so watch your inbox. I\'ll email you when it\'s time to reserve your spot.</p>';
+      h += '<div class="actions"><a class="btn wine" href="/">See the 90-day plan</a><a class="btn" href="mailto:' + EMAIL + '?subject=Volume%20Accelerator%20question">Message me</a></div>';
     } else if (s.r === "almost"){
       h += '<span class="badge">Your result: Close</span>';
       h += '<h2 tabindex="-1">' + hi + 'you\'re close.</h2>';
@@ -295,4 +294,3 @@ footer a,.fine a{color:var(--gold)}
 </script>
 </body>
 </html>
-
