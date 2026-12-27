@@ -306,24 +306,70 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
 
 .tl .mk[style="left:0"]{transform:translateX(-7px);align-items:flex-start}
 /* week by week */
-.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.wkp{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:26px 24px 12px}
-.wkp h3{margin:0 0 6px}
-.wko{font-size:14px;color:var(--soft);margin:0 0 8px}
-.wkp ol{list-style:none;margin:0;padding:0}
-.wkp li{padding:14px 0;border-top:1px solid var(--rule)}
-.wkp li.bw{margin:0 -12px;padding:14px 12px;background:var(--sand)}
-.wkp small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
-.wkp li b{display:block;font-family:"Playfair Display",serif;font-size:19px;font-weight:500;line-height:1.3;margin:3px 0}
-.wkp li span{display:block;font-size:15px;line-height:1.5;color:var(--soft)}
+.ph ol{list-style:none;margin:0;padding:0}
+.ph ol li{padding:14px 0;border-top:1px solid var(--rule)}
+.ph ol li.bw{margin:0 -12px;padding:14px 12px;background:var(--sand)}
+.ph ol small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
+.ph ol li b{display:block;font-family:"Playfair Display",serif;font-size:19px;font-weight:500;line-height:1.3;margin:3px 0}
+.ph ol li span{display:block;font-size:15px;line-height:1.5;color:var(--soft)}
 .bonus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px;align-items:center;margin-top:34px;padding:24px;background:var(--sand);border-radius:16px}
 .bonus h3{margin:0 0 4px}
 .bonus p{margin:0;font-size:14px;color:var(--soft)}
 .bonus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;font-size:15px}
 .bonus li{padding-left:18px;position:relative}
 .bonus li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:2px;background:#D8C587}
-@media(max-width:900px){.weeks,.bonus{grid-template-columns:1fr}}
+@media(max-width:900px){.bonus{grid-template-columns:1fr}}
 @media(max-width:600px){.bonus ul{grid-template-columns:1fr}}
+
+/* simple view: dropdowns and cards that stand out */
+.dd>summary{cursor:pointer;list-style:none;position:relative;padding-right:40px}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.dd[open]>summary::after{transform:translateY(5px) rotate(225deg)}
+.dd>summary:focus-visible,.faq summary:focus-visible{outline:2px solid var(--goldb);outline-offset:4px;border-radius:4px}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:0 24px}
+.box>summary{font-family:"Playfair Display",serif;font-size:21px;line-height:1.3;padding-block:19px}
+.box[open]{padding-bottom:22px}
+.box>p{margin:0;color:var(--soft)}
+.box .callbox{margin:0;padding:8px 0 0;border:0;outline:0;background:none;border-radius:0}
+.box .callbox:hover{transform:none;box-shadow:none}
+.box .walk{margin-top:4px}
+.box .notfit{margin:0;padding:0;background:none;border-radius:0}
+.box .notfit:hover{transform:none;box-shadow:none}
+.box .checks li{font-size:16px}
+#for-you .box{margin-top:16px}
+.stackcards{display:grid;gap:14px;margin-top:28px}
+.phases{align-items:start}
+.ph .out{margin:0;padding:18px 0 0;min-height:calc(2.6em + 39px)}
+.ph .dd{margin-top:18px;border-top:1px solid rgba(216,197,135,.3)}
+.ph .dd>summary{padding:15px 30px 3px;font-weight:600;font-size:15px;color:#D8C587}
+.ph .dd>summary::after{top:28px}
+.ph ol{list-style:none;margin:12px 0 0;padding:0;text-align:left}
+.ph ol li{padding:13px 0;border-top:1px solid rgba(216,197,135,.22);opacity:1}
+.ph ol small{color:#D8C587}
+.ph ol li span{color:rgba(245,240,230,.86)}
+.ph ol li.bw{background:rgba(216,197,135,.13);border-radius:8px}
+.inc{align-items:start;gap:20px}
+.inc .card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:0 24px}
+.inc .card>summary{padding-block:22px}
+.inc .card h3{border:0;padding:0;margin:0 0 6px}
+.inc .card summary span{display:block;font-size:15px;line-height:1.5;color:var(--soft);min-height:3em}
+.inc .card ul{padding:16px 0 24px;border-top:1px solid #D8C587}
+.pcard .dd{margin-bottom:6px;border-bottom:1px solid rgba(216,197,135,.3)}
+.pcard .dd>summary{font-family:"Playfair Display",serif;font-size:21px;line-height:1.3;color:#D8C587;padding-block:4px 18px}
+.pcard .dd>summary::after{top:20px}
+.price .box{background:rgba(245,240,230,.04);border-color:rgba(216,197,135,.45)}
+.price .box>summary{color:#D8C587}
+.faq details{border:1px solid var(--rule);border-radius:14px;background:var(--card);padding:0 22px;margin-bottom:12px}
+.faq details:first-of-type{border-top:1px solid var(--rule)}
+.faq summary{line-height:1.3}
+.pop{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.pop.reading,.pop[open],.ph:has(details[open]){border-color:var(--goldb)!important;box-shadow:0 16px 36px rgba(30,27,28,.16),0 0 0 1px var(--goldb)}
+.ph.reading,.ph:has(details[open]),.price .pop.reading,.price .pop[open]{box-shadow:0 18px 38px rgba(0,0,0,.4),0 0 0 1px rgba(216,197,135,.7)}
+.pop.reading{transform:translateY(-3px)}
+@media(hover:hover){.box:hover,.inc .card:hover,.faq details:hover,.bonus:hover{transform:translateY(-5px);border-color:var(--goldb);box-shadow:0 16px 36px rgba(30,27,28,.16),0 0 0 1px var(--goldb)}.price .box:hover{box-shadow:0 18px 38px rgba(0,0,0,.4),0 0 0 1px rgba(216,197,135,.7)}}
+@media(max-width:600px){.ph .out{min-height:0}.inc .card summary span{min-height:0}.box,.inc .card,.faq details{padding-inline:18px}.box>summary{font-size:19px}.after th{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.pop,.pop:hover,.pop.reading{transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -370,26 +416,41 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
         <div class="mk" style="left:100%"><span>Day 90</span><small>May 1</small></div>
       </div>
       <div class="phases">
-        <div class="ph">
+        <div class="ph pop">
           <div class="rn">I</div>
           <div class="d">Weeks 1 to 3</div>
           <h3>Build</h3>
-          <ul><li>Your numbers</li><li>Your ideal client and offer</li><li>Your new-client page</li></ul>
           <div class="out">A business ready to catch new clients.</div>
+          <details class="dd"><summary>See weeks 1 to 3</summary><ol>
+          <li><small>Week 1 &#183; Feb 1</small><b>Your numbers</b><span>You see where clients and money are slipping away, and you leave with a one-page 90-day plan.</span></li>
+          <li><small>Week 2 &#183; Feb 8</small><b>Your ideal client and offer</b><span>You know exactly who you want more of, and you have one offer that gives them a reason to book.</span></li>
+          <li><small>Week 3 &#183; Feb 15</small><b>Your new-client page</b><span>You have one simple page that turns interest into a name and number.</span></li>
+        </ol></details>
         </div>
-        <div class="ph">
+        <div class="ph pop">
           <div class="rn">II</div>
           <div class="d">Weeks 4 to 7</div>
           <h3>Activate</h3>
-          <ul><li>PRISM on</li><li>Follow-up</li><li>Ads on</li><li>Rebooking</li></ul>
           <div class="out">A system that brings clients in and keeps them.</div>
+          <details class="dd"><summary>See weeks 4 to 7</summary><ol>
+          <li><small>Week 4 &#183; Feb 22</small><b>PRISM on</b><span>Joy answers your texts and DMs, day or night.</span></li>
+          <li><small>Week 5 &#183; Mar 1</small><b>Follow-up</b><span>Anyone who didn't book hears from you again, automatically.</span></li>
+          <li><small>Week 6 &#183; Mar 8</small><b>Ads on</b><span>Your Facebook and Instagram ads go live, starting at $5 a day.</span></li>
+          <li><small>Week 7 &#183; Mar 15</small><b>Rebooking</b><span>Clients leave with their next visit on the books.</span></li>
+        </ol></details>
         </div>
-        <div class="ph">
+        <div class="ph pop">
           <div class="rn">III</div>
           <div class="d">Weeks 8 to 12</div>
           <h3>Optimize</h3>
-          <ul><li>Hand it off</li><li>Team tools</li><li>Two build weeks</li><li>Your next 90 days</li></ul>
           <div class="out">A business that runs with less of you.</div>
+          <details class="dd"><summary>See weeks 8 to 12</summary><ol>
+          <li><small>Week 8 &#183; Mar 22</small><b>Hand it off</b><span>You pick who owns the system and they take it over.</span></li>
+          <li class="bw"><small>Week 9 &#183; Mar 29</small><b>Build week</b><span>No live call. You and your team catch up and finish what's open. Questions get answered in the community.</span></li>
+          <li><small>Week 10 &#183; Apr 5</small><b>Team tools</b><span>Your team knows what to do every day and what to say when a client hesitates.</span></li>
+          <li class="bw"><small>Week 11 &#183; Apr 12</small><b>Build week</b><span>No live call. Your team runs the system while you watch the numbers.</span></li>
+          <li><small>Week 12 &#183; Apr 19</small><b>Your next 90 days</b><span>You review your numbers and set the next plan.</span></li>
+        </ol></details>
         </div>
       </div>
       <p class="callcap">10 live calls plus 2 build weeks, February 1 to April 19. Calls are Mondays at 10 a.m. CT, all recorded.</p>
@@ -408,15 +469,9 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
       <p class="pull">Stop guessing. Build a system that shows you.</p>
     </div>
     <div>
-      <ul class="checks">
-        <li>You're still behind the chair most days, and the business gets whatever time is left.</li>
-        <li>You wear all the hats: owner, service provider, marketer, front desk and the one who fixes everything.</li>
-        <li>Tech isn't your thing. Ads, funnels and AI sound great, but you don't know where to start.</li>
-        <li>Your team could take more off your plate, but nothing is written down for them to follow.</li>
-        <li>You want more clients and more repeat visits, but there's no clear plan to get there.</li>
-        <li>Your client messages and numbers are spread across too many apps, and you want them in one place.</li>
-      </ul>
-      <div class="notfit"><b>This isn't for you if</b>
+      <ul class="checks"><li>You're still behind the chair most days, and the business gets whatever time is left.</li><li>You wear all the hats: owner, service provider, marketer, front desk and the one who fixes everything.</li><li>Tech isn't your thing. Ads, funnels and AI sound great, but you don't know where to start.</li></ul>
+      <details class="dd box pop"><summary>More signs this is for you</summary><ul class="checks"><li>Your team could take more off your plate, but nothing is written down for them to follow.</li><li>You want more clients and more repeat visits, but there's no clear plan to get there.</li><li>Your client messages and numbers are spread across too many apps, and you want them in one place.</li></ul></details>
+      <details class="dd box pop"><summary>This isn't for you if</summary><div class="notfit">
         <ul>
           <li>You have no one to hand the work to, like a VA or front desk, and you don't plan to bring someone in.</li>
           <li>You're not willing to invest in paid ads. They start at $5 a day.</li>
@@ -424,7 +479,7 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
           <li>You want someone to do it all while you stay out of it.</li>
         </ul>
         <p>This is done with you. You show up to the calls, finish your checklists, and we build it side by side.</p>
-        <a class="qlink" href="/quiz">Not sure where you land? Take the 2-minute quiz</a></div>
+        <a class="qlink" href="/quiz">Not sure where you land? Take the 2-minute quiz</a></div></details>
     </div>
   </div>
 </section>
@@ -434,30 +489,8 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
     <div class="lab">How I help</div>
     <h2>We build it together. Then your team runs it.</h2>
     <p class="lede">Most programs hand you a course and wish you luck. Here, we build one real piece of your business on every call, then you leave with the steps to finish it. Two build weeks give you time to catch up. By Day 90 your funnel, ads, follow-up and AI messaging are running, and a virtual assistant or your front desk knows how to keep them going.</p>
-    <div class="weeks">
-      <div class="wkp"><h3>Phase I: Build</h3><p class="wko">Weeks 1 to 3. You end with a business ready to catch new clients.</p>
-        <ol>
-          <li><small>Week 1 &#183; Feb 1</small><b>Your numbers</b><span>You see where clients and money are slipping away, and you leave with a one-page 90-day plan.</span></li>
-          <li><small>Week 2 &#183; Feb 8</small><b>Your ideal client and offer</b><span>You know exactly who you want more of, and you have one offer that gives them a reason to book.</span></li>
-          <li><small>Week 3 &#183; Feb 15</small><b>Your new-client page</b><span>You have one simple page that turns interest into a name and number.</span></li>
-        </ol></div>
-      <div class="wkp"><h3>Phase II: Activate</h3><p class="wko">Weeks 4 to 7. You end with a system that brings clients in and keeps them.</p>
-        <ol>
-          <li><small>Week 4 &#183; Feb 22</small><b>PRISM on</b><span>Joy answers your texts and DMs, day or night.</span></li>
-          <li><small>Week 5 &#183; Mar 1</small><b>Follow-up</b><span>Anyone who didn't book hears from you again, automatically.</span></li>
-          <li><small>Week 6 &#183; Mar 8</small><b>Ads on</b><span>Your Facebook and Instagram ads go live, starting at $5 a day.</span></li>
-          <li><small>Week 7 &#183; Mar 15</small><b>Rebooking</b><span>Clients leave with their next visit on the books.</span></li>
-        </ol></div>
-      <div class="wkp"><h3>Phase III: Optimize</h3><p class="wko">Weeks 8 to 12. You end with a business that runs with less of you.</p>
-        <ol>
-          <li><small>Week 8 &#183; Mar 22</small><b>Hand it off</b><span>You pick who owns the system and they take it over.</span></li>
-          <li class="bw"><small>Week 9 &#183; Mar 29</small><b>Build week</b><span>No live call. You and your team catch up and finish what's open. Questions get answered in the community.</span></li>
-          <li><small>Week 10 &#183; Apr 5</small><b>Team tools</b><span>Your team knows what to do every day and what to say when a client hesitates.</span></li>
-          <li class="bw"><small>Week 11 &#183; Apr 12</small><b>Build week</b><span>No live call. Your team runs the system while you watch the numbers.</span></li>
-          <li><small>Week 12 &#183; Apr 19</small><b>Your next 90 days</b><span>You review your numbers and set the next plan.</span></li>
-        </ol></div>
-    </div>
-    <div class="callbox">
+    <div class="stackcards">
+    <details class="dd box pop"><summary>What happens on each call</summary><div class="callbox">
       <div class="ring"><svg viewBox="0 0 200 200" role="img" aria-label="A 60-minute call split into 5, 20, 25 and 10 minutes"><g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c1)" stroke-width="24" stroke-dasharray="38.89 502.65" stroke-dashoffset="0.00"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c2)" stroke-width="24" stroke-dasharray="164.55 502.65" stroke-dashoffset="-41.89"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c3)" stroke-width="24" stroke-dasharray="206.44 502.65" stroke-dashoffset="-209.44"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c4)" stroke-width="24" stroke-dasharray="80.78 502.65" stroke-dashoffset="-418.88"/></g><text x="100" y="104" text-anchor="middle" class="dn">60</text><text x="100" y="126" text-anchor="middle" class="dl">minutes</text></svg></div>
       <div>
         <h3>10 live calls, Mondays at 10 a.m. CT</h3>
@@ -465,21 +498,17 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
         <ol class="agenda"><li><i style="background:var(--c1)"></i><b>5<small> min</small></b><div><strong>Wins and numbers</strong><span>We start with what worked last week and look at your scorecard.</span><em>Minutes 0 to 5</em></div></li><li><i style="background:var(--c2)"></i><b>20<small> min</small></b><div><strong>Teach the week's strategy</strong><span>One clear lesson you can use in your salon right away.</span><em>Minutes 5 to 25</em></div></li><li><i style="background:var(--c3)"></i><b>25<small> min</small></b><div><strong>Build it together</strong><span>We set it up live on the call, so you leave with it done or almost done.</span><em>Minutes 25 to 50</em></div></li><li><i style="background:var(--c4)"></i><b>10<small> min</small></b><div><strong>Questions and next steps</strong><span>Your questions answered and your action steps for the week.</span><em>Minutes 50 to 60</em></div></li></ol>
       </div>
     </div>
-    <p class="fine" style="margin-top:10px">Can't make it live? Watch the recording, then ask in the community.</p>
-    <div class="bring">
-      <div class="orn" aria-hidden="true" style="color:var(--gold);margin:0 0 14px;max-width:120px"><span></span></div>
-      <h3>Bring your team to the calls. No extra cost.</h3>
-      <p>Whoever is going to own this for you, your virtual assistant or your front desk, can join every live call with you. They hear the plan straight from me, learn the system while we build it, and you don't have to repeat everything later.</p>
-    </div>
+    <p class="fine">Can't make it live? Watch the recording, then ask in the community.</p></details>
+    <details class="dd box pop"><summary>Bring your team to the calls. No extra cost</summary><p>Whoever is going to own this for you, your virtual assistant or your front desk, can join every live call with you. They hear the plan straight from me, learn the system while we build it, and you don't have to repeat everything later.</p></details>
 
-    <div class="lab" style="margin-top:44px">What you walk away with</div>
-    <div class="walk">
+    <details class="dd box pop"><summary>What you walk away with</summary><div class="walk">
       <div><b>A clear plan</b>for growing your salon, written for your business.</div>
       <div><b>A working lead funnel</b>that catches new clients for you.</div>
       <div><b>Ads and follow-up</b>running, not sitting on a to-do list.</div>
       <div><b>AI replies</b>to new texts and DMs, even while you're behind the chair.</div>
       <div><b>A trained team</b>with checklists for daily and weekly tasks.</div>
       <div><b>A simple scorecard</b>of the few numbers that tell you what's working.</div>
+    </div></details>
     </div>
   </div>
 </section>
@@ -489,19 +518,19 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
     <div class="lab">Everything included</div>
     <h2>What you get</h2>
     <div class="inc">
-      <div><h3>Strategy</h3><ul><li>Business audit and your personal 90-day plan</li><li>Your ideal client and an offer they want</li><li>Weekly review of your key numbers on a simple scorecard</li></ul></div>
-      <div><h3>Marketing</h3><ul><li>One simple new-client page that captures names and numbers</li><li>Facebook and Instagram ads, starting at $5 a day, paid by you directly</li><li>Ad reviews on the call from Week 6 on</li></ul></div>
-      <div><h3>AI messaging</h3><ul><li>PRISM Pro for all 90 days, our full AI concierge plan</li><li>Joy, your AI assistant for new client messages</li><li>Dash, your AI business strategist</li><li class="fine">Works alongside your CRM and tools, so your messages and data live in one place. Features depend on your usage allowances</li></ul></div>
-      <div><h3>Retention</h3><ul><li>Automatic follow-up for anyone who didn't book</li><li>A rebooking system, so clients leave with their next visit on the books</li></ul></div>
-      <div><h3>Team</h3><ul><li>Your VA or front desk can join every call at no extra cost</li><li>Training for whoever will own the system</li><li>Checklists for daily and weekly tasks</li><li>Scripts for the objections you hear all the time</li></ul></div>
-      <div><h3>Support</h3><ul><li>10 live calls plus 2 build weeks, Mondays at 10 a.m. CT, all calls recorded</li><li>Your team is welcome on every call</li><li>Access to every recording</li><li>Private Skool community, answers within 48 business hours</li></ul></div>
+      <details class="dd card pop"><summary><h3>Strategy</h3><span>A clear 90-day plan built on your real numbers.</span></summary><ul><li>Business audit and your personal 90-day plan</li><li>Your ideal client and an offer they want</li><li>Weekly review of your key numbers on a simple scorecard</li></ul></details>
+      <details class="dd card pop"><summary><h3>Marketing</h3><span>One new-client page and ads that send people to it.</span></summary><ul><li>One simple new-client page that captures names and numbers</li><li>Facebook and Instagram ads, starting at $5 a day, paid by you directly</li><li>Ad reviews on the call from Week 6 on</li></ul></details>
+      <details class="dd card pop"><summary><h3>AI messaging</h3><span>PRISM answers new texts and DMs, day or night.</span></summary><ul><li>PRISM Pro for all 90 days, our full AI concierge plan</li><li>Joy, your AI assistant for new client messages</li><li>Dash, your AI business strategist</li><li class="fine">Works alongside your CRM and tools, so your messages and data live in one place. Features depend on your usage allowances</li></ul></details>
+      <details class="dd card pop"><summary><h3>Retention</h3><span>Follow-up and rebooking that keep clients coming back.</span></summary><ul><li>Automatic follow-up for anyone who didn't book</li><li>A rebooking system, so clients leave with their next visit on the books</li></ul></details>
+      <details class="dd card pop"><summary><h3>Team</h3><span>Your people trained, with checklists and scripts.</span></summary><ul><li>Your VA or front desk can join every call at no extra cost</li><li>Training for whoever will own the system</li><li>Checklists for daily and weekly tasks</li><li>Scripts for the objections you hear all the time</li></ul></details>
+      <details class="dd card pop"><summary><h3>Support</h3><span>10 live calls plus 2 build weeks, and a private community.</span></summary><ul><li>10 live calls plus 2 build weeks, Mondays at 10 a.m. CT, all calls recorded</li><li>Your team is welcome on every call</li><li>Access to every recording</li><li>Private Skool community, answers within 48 business hours</li></ul></details>
     </div>
-    <div class="bonus"><div><h3>Bonus library</h3><p>Open anytime, not required.</p></div><ul><li>Reels plan for free reach</li><li>Win-back campaigns</li><li>Client experience standards</li></ul></div>
+    <div class="bonus pop"><div><h3>Bonus library</h3><p>Open anytime, not required.</p></div><ul><li>Reels plan for free reach</li><li>Win-back campaigns</li><li>Client experience standards</li></ul></div>
   </div>
 </section>
 
 <section class="band sand">
-  <div class="promise">
+  <div class="promise pop">
     <div class="orn" aria-hidden="true" style="color:var(--gold)"><span></span></div>
     <div class="lab">My promise to you</div>
     <div class="big">This is done with you, not done for you. I teach and guide you on every call. You and your team do the work between calls.</div>
@@ -519,30 +548,28 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
       <div class="save">You save $3,259</div>
       <div class="klarna">Pay in full, or over time with Klarna</div>
     </div>
-    <div class="pcard">
-      <div class="stack-h">Everything you get</div>
-      <ul class="stack">
+    <div class="pcard pop">
+      <details class="dd"><summary>See everything you get</summary><ul class="stack">
         <li><span>3 months of group coaching with me: 10 live calls plus 2 build weeks</span><b>$2,397</b></li>
         <li><span>90 days of PRISM Pro, our full AI concierge plan</span><b>$1,497</b></li>
         <li><span>Business audit and your personal 90-day plan</span><b>$597</b></li>
         <li><span>Lead funnel, ads and follow-up campaigns, built with you</span><b>$468</b></li>
         <li><span>Team training, checklists and scripts. Your VA or front desk joins free</span><b>$297</b></li>
-      </ul>
+      </ul></details>
       <div class="stack-t"><span>Total value</span><s>$5,256</s></div>
       <div class="stack-t you"><span>Your investment</span><b>$1,997</b></div>
       <a class="btn pbtn" href="/quiz">Take the 2-minute quiz</a>
       <p class="pmeta">Starts Monday, February 1 &#183; Limited to 10 businesses &#183; Works with the tools you already use</p>
     </div>
     <div class="pafter">
-      <table class="after">
-        <caption>After Day 90, if you want to keep going</caption>
+      <details class="dd box pop"><summary>Prices after Day 90, if you want to keep going</summary><table class="after">
         <tbody>
           <tr><th>PRISM Growth (AI strategist, texts and DMs)</th><td>$249 / month</td></tr>
           <tr><th>PRISM Pro (full AI concierge: voice, texts, DMs and AI strategist)</th><td>$499 / month</td></tr>
           <tr><th>Monthly coaching extension</th><td>$799 / month</td></tr>
           <tr><th>One-on-one session</th><td>$597</td></tr>
         </tbody>
-      </table>
+      </table></details>
       <p class="fine">Usage fees may apply to PRISM. Not included: ad spend, virtual assistant wages and third-party software.</p>
     </div>
   </div>
@@ -556,15 +583,15 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
       <p class="lede">Still not sure if it's the right fit? Ask me. I'd rather you join knowing exactly what you're getting.</p>
     </div>
     <div class="faq">
-      <details open><summary>Will this work with the software I already use?</summary><p>Yes. PRISM works alongside your CRM, booking software and the other tools you use, so your client conversations and your numbers end up in one place instead of five. Not sure about your setup? Message me before you sign up and we'll talk it through.</p></details>
-      <details><summary>How much time will this take each week?</summary><p>One hour on our Monday call, plus the action steps from that call. The first 7 weeks take the most of you because we're building. From Week 8 on, the work moves to your team. Weeks 9 and 11 are build weeks with no live call, so you have time to catch up.</p></details>
-      <details><summary>What if I miss a call?</summary><p>Every call is recorded. Watch the replay within 48 hours and post your questions in the Skool community. You'll get an answer within 48 business hours.</p></details>
-      <details><summary>Can I pay over time?</summary><p>Yes. Choose Klarna at checkout to split your payment into smaller payments. Klarna approves you at checkout and sets the schedule.</p></details>
-      <details><summary>Is ad spend included?</summary><p>No. Ads start at $5 a day and you pay Facebook and Instagram directly, so you always own your ad account and see every dollar.</p></details>
-      <details><summary>What is PRISM?</summary><p>PRISM is the AI that answers your new texts and DMs. It includes Joy, your assistant for new client messages, and Dash, your AI business strategist. You get 90 days of PRISM Pro, our full AI concierge plan with voice, texts, DMs and the AI strategist, while you are in the program. After Day 90 you choose the plan that fits. It works alongside your CRM and tools to bring your communication and data into one place. Features depend on your usage allowances.</p></details>
-      <details><summary>Can my team come to the calls?</summary><p>Yes, at no extra cost. Bring whoever will own this role for you, your virtual assistant or your front desk. The more they hear firsthand, the less you have to train them yourself.</p></details>
-      <details><summary>Do I need a team already?</summary><p>You need someone to hand the work to, like a VA or front desk, or a plan to bring someone in. If it's just you right now, that's okay. The handoff happens in Week 8, and we train whoever will own it. If you hire a VA, their wages aren't included.</p></details>
-      <details><summary>What happens if my system isn't built by Day 90?</summary><p>That depends on whether you did your part. If you came to at least 8 of the 10 calls (or watched the replays within 48 hours), finished every checklist and completed your action steps, I'll keep coaching you for up to 30 more days at no extra cost. That's coaching, not me building it for you. If you'd rather hand the work off, done-for-you setup is available for an added fee.</p></details>
+      <details class="pop"><summary>Will this work with the software I already use?</summary><p>Yes. PRISM works alongside your CRM, booking software and the other tools you use, so your client conversations and your numbers end up in one place instead of five. Not sure about your setup? Message me before you sign up and we'll talk it through.</p></details>
+      <details class="pop"><summary>How much time will this take each week?</summary><p>About 2 hours: one hour on our Monday call, plus the action steps from that call. Your manager or VA can learn it and run it for you. The first 7 weeks take the most of you because we're building. From Week 8 on, the work moves to your team. Weeks 9 and 11 are build weeks with no live call, so you have time to catch up.</p></details>
+      <details class="pop"><summary>What if I miss a call?</summary><p>Every call is recorded. Watch the replay within 48 hours and post your questions in the Skool community. You'll get an answer within 48 business hours.</p></details>
+      <details class="pop"><summary>Can I pay over time?</summary><p>Yes. Choose Klarna at checkout to split your payment into smaller payments. Klarna approves you at checkout and sets the schedule.</p></details>
+      <details class="pop"><summary>Is ad spend included?</summary><p>No. Ads start at $5 a day and you pay Facebook and Instagram directly, so you always own your ad account and see every dollar.</p></details>
+      <details class="pop"><summary>What is PRISM?</summary><p>PRISM is the AI that answers your new texts and DMs. It includes Joy, your assistant for new client messages, and Dash, your AI business strategist. You get 90 days of PRISM Pro, our full AI concierge plan with voice, texts, DMs and the AI strategist, while you are in the program. After Day 90 you choose the plan that fits. It works alongside your CRM and tools to bring your communication and data into one place. Features depend on your usage allowances.</p></details>
+      <details class="pop"><summary>Can my team come to the calls?</summary><p>Yes, at no extra cost. Bring whoever will own this role for you, your virtual assistant or your front desk. The more they hear firsthand, the less you have to train them yourself.</p></details>
+      <details class="pop"><summary>Do I need a team already?</summary><p>You need someone to hand the work to, like a VA or front desk, or a plan to bring someone in. If it's just you right now, that's okay. The handoff happens in Week 8, and we train whoever will own it. If you hire a VA, their wages aren't included.</p></details>
+      <details class="pop"><summary>What happens if my system isn't built by Day 90?</summary><p>That depends on whether you did your part. If you came to at least 8 of the 10 calls (or watched the replays within 48 hours), finished every checklist and completed your action steps, I'll keep coaching you for up to 30 more days at no extra cost. That's coaching, not me building it for you. If you'd rather hand the work off, done-for-you setup is available for an added fee.</p></details>
     </div>
   </div>
 </section>
@@ -587,5 +614,13 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
     <p class="disc">&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</p>
   </div>
 </footer>
+<script>
+(function(){
+  // phones have no hover, so the card nearest the middle of the screen stands out
+  if (!window.IntersectionObserver || !matchMedia("(hover:none)").matches) return;
+  var o = new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("reading", e.isIntersecting)})},{rootMargin:"-48% 0px -48% 0px"});
+  document.querySelectorAll(".pop").forEach(function(c){o.observe(c)});
+})();
+</script>
 </body>
 </html>
