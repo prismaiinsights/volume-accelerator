@@ -8,10 +8,47 @@
 
 const API = "https://api.flodesk.com/v1";
 const RESULT_LABELS = { ready: "Ready", almost: "Close", notyet: "Not yet" };
-const ANSWER_KEYS = ["tools", "team", "problem", "ads", "website", "timing"];
+// Quiz answer id -> name shown in Flodesk. "result" is the overall quiz result.
+const FIELD_LABELS = {
+  result: "Quiz result",
+  problem: "Quiz pain points",
+  reply: "Quiz reply speed",
+  visits: "Quiz rebooking",
+  cost: "Quiz cost to them",
+  owner: "Quiz who runs it",
+  time: "Quiz time to give",
+  tech: "Quiz tech comfort",
+  ads: "Quiz ad budget",
+  invest: "Quiz start timing"
+};
+let fieldKeys = null; // Flodesk's own key for each field, remembered between visits.
 
 function clean(v, max) {
   return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
+}
+
+const same = v => String(v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Finds each quiz field in Flodesk and creates any that don't exist yet.
+async function getFieldKeys(headers) {
+  if (fieldKeys) return fieldKeys;
+  const r = await fetch(API + "/custom-fields/all", { headers });
+  if (!r.ok) throw new Error("list custom fields " + r.status);
+  const body = await r.json();
+  const list = Array.isArray(body) ? body : (body && body.data) || [];
+  const keys = {};
+  let complete = true;
+  for (const id of Object.keys(FIELD_LABELS)) {
+    const label = FIELD_LABELS[id];
+    const found = list.find(f => same(f.label) === same(label) || same(f.key) === same(label));
+    if (found && found.key) { keys[id] = found.key; continue; }
+    const c = await fetch(API + "/custom-fields", { method: "POST", headers, body: JSON.stringify({ label }) });
+    const made = c.ok ? await c.json().catch(() => ({})) : {};
+    if (made.key) keys[id] = made.key;
+    else { complete = false; console.error("Flodesk could not create field", label, c.status); }
+  }
+  if (complete) fieldKeys = keys;
+  return keys;
 }
 
 module.exports = async function handler(req, res) {
@@ -89,18 +126,28 @@ module.exports = async function handler(req, res) {
     if (!r2.ok) console.error("Flodesk segment error", r2.status, segmentIds.join(","), await r2.text().catch(() => ""));
   }
 
-  // 3. Save quiz answers as custom fields. Best effort: skipped quietly if Flodesk refuses.
-  const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
-  const fields = { quiz_result: RESULT_LABELS[result] };
-  ANSWER_KEYS.forEach(k => { const v = clean(answers[k], 100); if (v) fields["quiz_" + k] = v; });
+  // 3. Save quiz answers as custom fields. The person is already saved, so a problem here never blocks them.
+  let fieldStatus = "none";
   try {
+    const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+    const keys = await getFieldKeys(headers);
+    const fields = {};
+    Object.keys(keys).forEach(id => {
+      const v = id === "result" ? RESULT_LABELS[result] : clean(answers[id], 150);
+      if (v) fields[keys[id]] = v;
+    });
     const r3 = await fetch(API + "/subscribers", {
       method: "POST", headers, body: JSON.stringify({ email, custom_fields: fields })
     });
-    if (!r3.ok) console.warn("Flodesk custom fields skipped", r3.status, await r3.text().catch(() => ""));
+    fieldStatus = r3.status + "/" + Object.keys(fields).length;
+    if (!r3.ok) {
+      fieldKeys = null;
+      console.error("Flodesk custom fields error", r3.status, await r3.text().catch(() => ""));
+    }
   } catch (e) {
-    console.warn("Flodesk custom fields skipped", e && e.message);
+    fieldStatus = "error";
+    console.error("Flodesk custom fields error", e && e.message);
   }
 
-  return res.status(200).json({ ok: true, segments: segStatus });
+  return res.status(200).json({ ok: true, segments: segStatus, fields: fieldStatus });
 };
