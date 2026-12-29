@@ -126,7 +126,7 @@ footer a{color:var(--goldb)}
           <div class="orn" aria-hidden="true"><span></span></div>
           <h2 tabindex="-1">Find your pain points in nine quick questions</h2>
           <p class="soft">Answer honestly. You'll see what's getting in your way, how we'd fix it together, and whether The Volume Accelerator is the right next step.</p>
-          <div class="meta"><span>9 questions</span><span>About 2 minutes</span><span>Works with the tools you already use</span></div>
+          <div class="meta"><span>9 questions</span><span>About 2 minutes</span><span>Ask me if your booking system connects</span></div>
           <button class="btn wine" type="button" id="start">Start the quiz</button>
         </div>
       </section>
@@ -151,6 +151,8 @@ footer a{color:var(--goldb)}
           <input type="text" id="fn" name="first_name" autocomplete="given-name" required maxlength="60">
           <label for="em">Email</label>
           <input type="email" id="em" name="email" autocomplete="email" required maxlength="254">
+          <label for="bk">Which booking system does your salon use?</label>
+          <input type="text" id="bk" name="booking" autocomplete="off" required maxlength="80" placeholder="Type the name, or none">
           <div class="hp" aria-hidden="true"><label for="co">Company</label><input type="text" id="co" name="company" tabindex="-1" autocomplete="off"></div>
           <p class="err" id="err" role="alert"></p>
           <button class="btn wine" type="submit" id="go">Show my results</button>
@@ -358,13 +360,15 @@ footer a{color:var(--goldb)}
 
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
-    var fn = $("fn").value.trim(), em = $("em").value.trim();
+    var fn = $("fn").value.trim(), em = $("em").value.trim(), bk = $("bk").value.trim();
     if (!fn){ $("err").textContent = "Please add your first name."; $("fn").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ $("err").textContent = "Please check your email address."; $("em").focus(); return; }
+    if (!bk){ $("err").textContent = "Please add your booking system, or type none."; $("bk").focus(); return; }
     $("err").textContent = "";
     var s = score();
     var btn = $("go"); btn.disabled = true; btn.textContent = "One moment...";
     var answers = {}; Q.forEach(function(q){ answers[q.id] = q.max ? pains().map(function(p){ return PAIN[p.id].s; }).join(", ") : label(q.id); });
+    answers.booking = bk;
     var ctrl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
     fetch("/api/subscribe", {
