@@ -19,7 +19,8 @@ const FIELD_LABELS = {
   time: "Quiz time to give",
   tech: "Quiz tech comfort",
   ads: "Quiz ad budget",
-  invest: "Quiz start timing"
+  invest: "Quiz start timing",
+  booking: "Quiz booking system"
 };
 let fieldKeys = null; // Flodesk's own key for each field, remembered between visits.
 
