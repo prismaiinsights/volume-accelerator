@@ -91,9 +91,6 @@ footer a{color:var(--goldb)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* pain points */
 [hidden]{display:none!important}
-.multi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
-.multi .fine{margin:0;flex:1 1 200px}
-.opt[data-n]::after{content:attr(data-n);margin-left:auto;flex:none;font:italic 400 20px/1 var(--serif);color:var(--goldb)}
 .res .pains{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:16px}
 .res .pains li{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:22px 22px 20px;transition:transform .3s,box-shadow .3s,border-color .3s}
 .res .pains h3{font:400 23px/1.2 var(--serif);color:var(--wine);margin:0 0 8px}
@@ -105,7 +102,7 @@ footer a{color:var(--goldb)}
 .res .fit{margin-top:34px;padding-top:28px;border-top:1px solid var(--rule)}
 .res .fit h3{font:400 30px/1.15 var(--serif);color:var(--wine);margin:0 0 10px}
 @media(hover:hover){.res .pains li:hover{transform:translateY(-4px);border-color:#bfa65c;box-shadow:0 14px 30px rgba(30,27,28,.13),0 0 0 1px var(--goldb)}}
-@media(max-width:600px){.res .pains li{padding:20px 18px 18px}#nextq{width:100%}}
+@media(max-width:600px){.res .pains li{padding:20px 18px 18px}}
 </style>
 </head>
 <body>
@@ -124,20 +121,19 @@ footer a{color:var(--goldb)}
       <section class="step on" id="s-intro">
         <div class="center">
           <div class="orn" aria-hidden="true"><span></span></div>
-          <h2 tabindex="-1">Find your pain points in nine quick questions</h2>
-          <p class="soft">Answer honestly. You'll see what's getting in your way, how we'd fix it together, and whether The Volume Accelerator is the right next step.</p>
-          <div class="meta"><span>9 questions</span><span>About 2 minutes</span><span>Ask me if your booking system connects</span></div>
+          <h2 tabindex="-1">Eight quick questions, one tap each</h2>
+          <p class="soft">Answer for a normal week in your salon. You'll see your biggest problems and how we'd fix each one.</p>
+          <div class="meta"><span>8 questions</span><span>About 2 minutes</span><span>Ask me if your booking system connects</span></div>
           <button class="btn wine" type="button" id="start">Start the quiz</button>
         </div>
       </section>
 
       <section class="step" id="s-q">
         <div class="bar" id="track" aria-hidden="true"><i id="bar"></i></div>
-        <div class="kick" id="qnum">Question 1 of 9</div>
+        <div class="kick" id="qnum">Question 1 of 8</div>
         <h2 id="qtext" tabindex="-1"></h2>
         <p class="soft" id="qhelp"></p>
         <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
-        <div class="multi" id="multi" hidden><button class="btn wine" type="button" id="nextq">Next</button><p class="fine" id="hint" role="status"></p></div>
         <button class="back" type="button" id="back">Back</button>
       </section>
 
@@ -172,24 +168,22 @@ footer a{color:var(--goldb)}
 <script>
 (function(){
   var Q = [
-    {id:"problem", max:3, q:"What's frustrating you most in your salon right now?", help:"Pick up to three. Start with the biggest one.",
-     o:[["empty","Open spots in the book I can't fill"],["slow","New messages get missed or answered late"],["rebook","Clients don't come back as often as they should"],["unknown","I can't tell which marketing actually works"],["me","Everything runs through me"],["team","My team isn't sure what to do or say"]]},
-    {id:"reply", q:"When someone new messages your salon, how fast do they hear back?", help:"Think about a normal busy day, not your best one.",
-     o:[["fast","Within a few minutes"],["same","Later that day"],["next","The next day or later"],["depends","It depends on who's free"]]},
-    {id:"visits", q:"How many clients leave with their next visit booked?", help:"Your best guess is fine.",
-     o:[["most","Most of them"],["half","About half"],["few","Not many"],["notsure","I'm not sure"]]},
-    {id:"cost", q:"What is all of this costing you the most?", help:"Go with the first one that comes to mind.",
-     o:[["time","Time with the people I love"],["money","Money I know I'm leaving behind"],["energy","My energy. I'm tired"],["growth","Growth. I feel stuck"]]},
-    {id:"owner", q:"Once your marketing system is built, who could run it day to day?", help:"A manager, coordinator, front desk or virtual assistant all count. I train them too.",
-     o:[["manager","My manager or coordinator"],["desk","My front desk or a virtual assistant"],["hire","Just me for now, but I'd bring someone in"],["none","No one, and I don't plan to add anyone"]]},
-    {id:"time", q:"Could you, or someone on your team, put 2 hours a week into this for 90 days?", help:"That's all it takes: the weekly call plus a little homework. A manager or VA can learn it and run it for you.",
-     o:[["yes","Yes, I can do 2 hours a week"],["share","Yes, my manager or VA would learn it and run it"],["more","Yes, and I could do more"],["none","No, none of us can put time into it right now"]]},
-    {id:"tech", q:"How do you feel about tech and setup?", help:"No wrong answer here. This is the part I walk you through.",
-     o:[["help","I'll need help with every step"],["okay","I can figure it out with some guidance"],["good","I'm comfortable with it"]]},
-    {id:"ads", q:"Are you willing to put a monthly budget toward ads?", help:"Ads start at $5 a day. That money goes to Facebook and Instagram, not to the program.",
-     o:[["yes","Yes"],["show","Yes, once I see where it would go"],["no","No, I don't want to spend on ads"]]},
-    {id:"invest", q:"When do you want to start fixing this?", help:"The next group starts Monday, February 1.",
-     o:[["now","Now. I'm ready for February 1"],["soon","In the next few months"],["exploring","I'm just exploring for now"]]}
+    {id:"spots", q:"How many open spots do you have in a normal week?", help:"Count your whole team.",
+     o:[["low","0 to 2"],["some","3 to 5"],["many","6 to 10"],["lots","More than 10"]]},
+    {id:"reply", q:"A new client texts or DMs you. How long do they wait?", help:"",
+     o:[["fast","A few minutes"],["same","A few hours"],["next","Until the next day or later"],["depends","It depends on who's free"]]},
+    {id:"visits", q:"Out of 10 clients, how many book their next visit before they leave?", help:"",
+     o:[["most","8 or more"],["half","5 to 7"],["few","Fewer than 5"],["notsure","I'm not sure"]]},
+    {id:"know", q:"Think of your last 5 new clients. Do you know how they found you?", help:"",
+     o:[["all","Yes, all 5"],["some","Some of them"],["no","No, I'd be guessing"]]},
+    {id:"away", q:"If you took a week off, what would happen to your marketing?", help:"",
+     o:[["runs","Someone else would keep it going"],["slows","It would slow down"],["stops","It would stop"]]},
+    {id:"owner", q:"Who could give this 2 hours a week?", help:"That's all it takes. I train them on the calls.",
+     o:[["me","Me"],["team","My manager or front desk"],["va","A virtual assistant"],["none","No one. We can't give it 2 hours"]]},
+    {id:"ads", q:"Could you spend $5 a day on Facebook and Instagram ads?", help:"",
+     o:[["yes","Yes"],["show","Yes, if you show me how"],["no","No"]]},
+    {id:"invest", q:"When do you want to start?", help:"",
+     o:[["now","February 1, with the next group"],["soon","In the next few months"],["exploring","I'm just looking for now"]]}
   ];
   var A = {}, i = 0;
   var $ = function(id){return document.getElementById(id)};
@@ -226,8 +220,6 @@ footer a{color:var(--goldb)}
     $("bar").style.width = (i / (Q.length-1) * 100) + "%";
     dots("track", i);
     var box = $("opts"); box.innerHTML = "";
-    $("multi").hidden = !q.max;
-    if (q.max){ renderMulti(q, box); show("s-q"); return; }
     q.o.forEach(function(o){
       var b = document.createElement("button");
       b.type = "button"; b.className = "opt"; b.textContent = o[1];
@@ -243,32 +235,6 @@ footer a{color:var(--goldb)}
     });
     show("s-q");
   }
-  function renderMulti(q, box){
-    var picks = A[q.id] = A[q.id] || [];
-    function paint(note){
-      box.querySelectorAll(".opt").forEach(function(b){
-        var n = picks.indexOf(b.value);
-        b.setAttribute("aria-pressed", n > -1 ? "true" : "false");
-        if (n > -1) b.setAttribute("data-n", n + 1); else b.removeAttribute("data-n");
-      });
-      $("nextq").disabled = !picks.length;
-      $("hint").textContent = note || (picks.length ? picks.length + " of " + q.max + " picked" : "Pick at least one to keep going.");
-    }
-    q.o.forEach(function(o){
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "opt"; b.value = o[0]; b.textContent = o[1];
-      b.addEventListener("click", function(){
-        var n = picks.indexOf(o[0]);
-        if (n > -1) picks.splice(n, 1);
-        else if (picks.length < q.max) picks.push(o[0]);
-        else { paint("That's three. Tap one to remove it first."); return; }
-        paint();
-      });
-      box.appendChild(b);
-    });
-    paint();
-  }
-  $("nextq").addEventListener("click", function(){ if ((A[Q[i].id] || []).length) next(); });
   function next(){ if (i < Q.length-1){ i++; renderQ(); } else { show("s-contact"); } }
 
   $("start").addEventListener("click", function(){ i = 0; renderQ(); });
@@ -279,49 +245,48 @@ footer a{color:var(--goldb)}
 
   function score(){
     // Only someone who won't put in any time sees "not yet". Everything else is a conversation.
-    if (A.time === "none") return {r:"notyet"};
-    var open = A.owner === "none" || A.ads === "no";
+    if (A.owner === "none") return {r:"notyet"};
+    var open = A.ads === "no";
     return {r: A.invest === "now" && !open ? "ready" : "almost", open:open};
   }
 
   var EMAIL = "info@jenniferjadealvarez.com";
-  // s: short name saved to Flodesk, t: title, w: why it hurts, f: how we fix it, k: when, tip: something to do today
+  // s: name saved to Flodesk, t: title, w: why it matters, k: when we fix it, f: how, tip: something to do today
   var PAIN = {
-    empty:{s:"Open spots", t:"Open spots you can't fill", w:"An empty hour is time you can't sell again, and the bills still come.", k:"Weeks 2 to 6", f:"We build one offer that gives people a reason to book, a simple new-client page, and ads that send people to it.", tip:"Pick one opening this week and offer it by name to five clients you haven't seen in a while."},
-    slow:{s:"Slow replies", t:"New messages that wait too long", w:"You're behind the chair, so the message sits. By the time you answer, that person may have booked somewhere else.", k:"Weeks 4 and 5", f:"PRISM answers new texts and DMs, day or night. Anyone who doesn't book hears from you again automatically.", tip:"Turn on an instant reply in Instagram with your booking link in it."},
-    rebook:{s:"Not rebooking", t:"Clients who leave without a next visit", w:"You already did the hard part and won them over. Then they walk out with nothing on the books.", k:"Week 7", f:"We set up rebooking so clients leave with their next visit booked.", tip:"Ask every client this week, while they're still in the chair, when they want to come back."},
-    unknown:{s:"Unclear marketing", t:"Marketing you can't measure", w:"You're putting in time or money and guessing at what works. That makes every decision harder.", k:"Week 1", f:"We start with your numbers and a simple scorecard, so you can see what brings clients in.", tip:"Ask every new client this week how they found you, and write it down."},
-    me:{s:"Runs through owner", t:"Everything runs through you", w:"If you step away, things stop. That's a lot to carry, and it limits how far the business can go.", k:"Week 8", f:"We hand the system to someone you trust, and I train them to run it.", tip:"Write down one task you did three times this week and teach it to someone else."},
-    team:{s:"Team unsure", t:"A team that isn't sure what to do", w:"They want to help, but nothing is written down. So the questions keep coming back to you.", k:"Week 10", f:"Your team gets checklists for every day and scripts for when a client hesitates.", tip:"Take one daily task and write the steps on a single page your team can follow."}
+    empty:{s:"Open spots", t:"Open spots", w:"Once an empty hour passes, you can't sell it. The bills still come.", k:"Weeks 2 to 6", f:"We build one offer, one new-client page and ads that send people to it.", tip:"Pick one opening this week and offer it by name to five clients you haven't seen in a while."},
+    slow:{s:"Slow replies", t:"Slow replies", w:"While they wait, they may book somewhere else.", k:"Weeks 4 and 5", f:"PRISM answers new texts and DMs, day or night. Anyone who doesn't book hears from you again.", tip:"Turn on an instant reply in Instagram with your booking link in it."},
+    rebook:{s:"Not rebooking", t:"Clients leaving without a next visit", w:"You already won them over. Now you have to win them back.", k:"Week 7", f:"We set up rebooking so clients leave with their next visit booked.", tip:"Ask every client this week, while they're still in the chair, when they want to come back."},
+    unknown:{s:"Unclear marketing", t:"Guessing at your marketing", w:"If you don't know what works, you can't do more of it.", k:"Week 1", f:"We build a simple scorecard that shows what brings clients in.", tip:"Ask every new client this week how they found you, and write it down."},
+    me:{s:"Runs through owner", t:"Marketing that depends on you", w:"When you're busy or away, new clients slow down too.", k:"Week 8", f:"We hand the system to someone you pick, and I train them to run it.", tip:"Write down one marketing task you do every week and teach it to someone else."}
   };
-  var COST = {
-    time:"You said it's costing you time with the people you love.",
-    money:"You said it's costing you money you know you're leaving behind.",
-    energy:"You said it's costing you your energy, and you're tired.",
-    growth:"You said it's costing you growth, and you feel stuck."
+  // What each answer tells us: [pain, how serious (2 = fix first), what we say back]
+  var FOUND = {
+    spots:{some:["empty",1,"You have 3 to 5 open spots a week."], many:["empty",2,"You have 6 to 10 open spots a week."], lots:["empty",2,"You have more than 10 open spots a week."]},
+    reply:{same:["slow",1,"New clients wait a few hours to hear from you."], next:["slow",2,"New clients wait until the next day or later to hear from you."], depends:["slow",2,"How fast new clients hear back depends on who's free."]},
+    visits:{half:["rebook",1,"3 to 5 out of 10 clients leave without a next visit."], few:["rebook",2,"More than half your clients leave without a next visit."], notsure:["rebook",1,"You're not sure how many clients leave without a next visit."]},
+    know:{some:["unknown",1,"You only know how some of your new clients found you."], no:["unknown",2,"You'd be guessing how your last 5 new clients found you."]},
+    away:{slows:["me",1,"Your marketing slows down when you're away."], stops:["me",2,"Your marketing stops when you're away."]}
   };
-  // What they picked, in their order, plus anything their other answers point to.
   function pains(){
-    var out = (A.problem || []).map(function(id){ return {id:id}; });
-    function has(id){ return out.some(function(p){ return p.id === id; }); }
-    if (!has("slow") && (A.reply === "next" || A.reply === "depends")) out.push({id:"slow", spot:A.reply === "next" ? "You didn't pick this one, but you said new people wait until the next day or later to hear back." : "You didn't pick this one, but you said replies depend on who's free."});
-    if (!has("rebook") && (A.visits === "few" || A.visits === "notsure")) out.push({id:"rebook", spot:A.visits === "few" ? "You didn't pick this one, but you said not many clients leave with their next visit booked." : "You didn't pick this one, but you weren't sure how many clients leave with a next visit booked."});
-    return out;
+    var out = [];
+    Object.keys(FOUND).forEach(function(id){
+      var f = FOUND[id][A[id]];
+      if (f) out.push({id:f[0], n:f[1], said:f[2]});
+    });
+    return out.filter(function(p){ return p.n === 2; }).concat(out.filter(function(p){ return p.n === 1; }));
   }
   function painCards(tips){
-    return '<ul class="pains">' + pains().map(function(p){
+    return '<ul class="pains">' + pains().slice(0,3).map(function(p){
       var d = PAIN[p.id];
-      return '<li><h3>' + d.t + '</h3>' + (p.spot ? '<p class="spot">' + p.spot + '</p>' : '') + '<p>' + d.w + '</p><p class="fix"><b>' + (tips ? 'Try this now' : 'How we fix it, ' + d.k) + '</b>' + (tips ? d.tip : d.f) + '</p></li>';
+      return '<li><h3>' + d.t + '</h3><p class="spot">' + p.said + '</p><p>' + d.w + '</p><p class="fix"><b>' + (tips ? 'Try this now' : 'How we fix it, ' + d.k) + '</b>' + (tips ? d.tip : d.f) + '</p></li>';
     }).join("") + '</ul>';
   }
   function gaps(){
     var g = [];
-    if (A.owner === "hire") g.push("Right now marketing sits with you. We'll map out who to hand it to, so it doesn't stay on your plate.");
-    if (A.owner === "none") g.push("You don't have anyone to hand this to yet. We'll talk through who could own it, even a few hours a week, so it doesn't all fall on you.");
-    if (A.time === "share") g.push("You want your manager or VA to run this. That works. They join the calls at no extra cost, and I teach them the system so they can manage your marketing.");
-    if (A.tech === "help" || A.tech === "okay") g.push("You'd like help with the setup. I walk you and your team through every step, so nothing gets set up alone.");
-    if (A.ads === "show") g.push("You want to see where ad money would go before you spend it. Good. We'll build the plan and a budget that fits your salon first.");
-    if (A.ads === "no") g.push("You're not ready to spend on ads. They're part of the program and start at $5 a day, so let's talk about what you'd be comfortable with.");
+    if (A.owner === "me") g.push("You'd run this yourself to start. We'll plan who takes it over, so it doesn't stay on your plate.");
+    if (A.owner === "team" || A.owner === "va") g.push("Your " + (A.owner === "va" ? "virtual assistant" : "manager or front desk") + " can join every call at no extra cost. I'll teach them to run it.");
+    if (A.ads === "show") g.push("I'll show you how the ads work before you spend anything.");
+    if (A.ads === "no") g.push("Ads are part of the program and start at $5 a day. If that's a worry, let's talk about it first.");
     return g;
   }
 
@@ -329,28 +294,27 @@ footer a{color:var(--goldb)}
   function list(a){ return '<ul class="why">' + a.map(function(w){return "<li>" + w + "</li>"}).join("") + '</ul>'; }
 
   function renderResult(s, name){
-    var hi = name ? esc(name) + ", here" : "Here";
+    var n = Math.min(pains().length, 3), who = name ? esc(name) + ", " : "";
     var g = gaps(), more = g.length ? list(g) : "";
     var mail = '<a class="btn" href="mailto:' + EMAIL + '?subject=Volume%20Accelerator%20question">Message me</a>';
-    var h = '<span class="badge">Your pain points</span>';
-    h += '<h2 tabindex="-1">' + hi + '\'s what\'s holding you back.</h2>';
-    h += '<p class="cost">' + COST[A.cost] + '</p>';
-    h += painCards(s.r === "notyet");
+    var h = '<span class="badge">Your results</span>';
+    if (n){
+      h += '<h2 tabindex="-1">' + (who || "Here's ") + (who ? "here's " : "") + 'what to fix first.</h2>' + painCards(s.r === "notyet");
+    } else {
+      h += '<h2 tabindex="-1">' + (who ? who + "your" : "Your") + ' basics are strong.</h2>';
+      h += '<p>Your book is close to full, you reply fast, clients rebook, you know what brings them in and it runs without you. Nice work. The next step is growing on purpose.</p>';
+    }
     h += '<div class="fit">';
     if (s.r === "ready"){
-      h += '<h3>You\'re ready to fix this.</h3>';
-      h += '<p>These are the things we work on together in The Volume Accelerator. You have the time and you\'re ready to start.</p>' + more;
-      h += '<p>We start Monday, February 1, and there are only 10 spots. You\'re on the waitlist now, so watch your inbox. I\'ll email you when it\'s time to reserve your spot.</p>';
+      h += '<h3>You\'re ready.</h3><p>We build this together in The Volume Accelerator, starting Monday, February 1.</p>' + more;
+      h += '<p>There are only 10 spots. You\'re on the waitlist now, and I\'ll email you when it\'s time to reserve yours.</p>';
       h += '<div class="actions"><a class="btn wine" href="/">See the 90-day plan</a>' + mail + '</div>';
     } else if (s.r === "almost"){
-      h += '<h3>You\'re close.</h3>';
-      h += '<p>' + (s.open ? 'These are the things we work on together in The Volume Accelerator. There\'s a piece or two to talk through first, and that\'s an easy conversation.' : 'These are the things we work on together in The Volume Accelerator. The only question is timing.') + '</p>' + more;
-      h += '<p>You don\'t have to figure this out alone. Message me and we\'ll talk through what it could look like for your salon.</p>';
+      h += '<h3>You\'re close.</h3><p>We build this together in The Volume Accelerator. ' + (s.open ? 'There\'s one thing to talk through first.' : 'The only question is timing.') + '</p>' + more;
       h += '<div class="actions"><a class="btn wine" href="/">See what\'s inside</a>' + mail + '</div>';
     } else {
-      h += '<h3>Not quite yet, and that\'s okay.</h3>';
-      h += '<p>You said no one can put time into this right now. The program takes about 2 hours a week from you, a manager or a VA, and without that, I don\'t want you paying for something you won\'t get to use.</p>';
-      h += '<p>Start with the ideas above. When 2 hours a week feels doable, come back. Think I read this wrong? Message me and let\'s talk.</p>';
+      h += '<h3>Not quite yet, and that\'s okay.</h3><p>The program takes 2 hours a week from you, a manager or a VA. Without that, I don\'t want you paying for something you won\'t get to use.</p>';
+      h += '<p>' + (n ? 'Start with the ideas above. ' : '') + 'When 2 hours a week feels doable, come back.</p>';
       h += '<div class="actions">' + mail + '</div>';
     }
     h += '<div class="sig">Jennifer</div></div>';
@@ -367,7 +331,8 @@ footer a{color:var(--goldb)}
     $("err").textContent = "";
     var s = score();
     var btn = $("go"); btn.disabled = true; btn.textContent = "One moment...";
-    var answers = {}; Q.forEach(function(q){ answers[q.id] = q.max ? pains().map(function(p){ return PAIN[p.id].s; }).join(", ") : label(q.id); });
+    var answers = {}; Q.forEach(function(q){ answers[q.id] = label(q.id); });
+    answers.problem = pains().map(function(p){ return PAIN[p.id].s + (p.id === "empty" ? " (" + label("spots") + " a week)" : ""); }).join(", ") || "None found";
     answers.booking = bk;
     var ctrl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
