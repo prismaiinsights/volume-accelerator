@@ -121,16 +121,16 @@ footer a{color:var(--goldb)}
       <section class="step on" id="s-intro">
         <div class="center">
           <div class="orn" aria-hidden="true"><span></span></div>
-          <h2 tabindex="-1">Eight quick questions, one tap each</h2>
-          <p class="soft">Answer for a normal week in your salon. You'll see your biggest problems and how we'd fix each one.</p>
-          <div class="meta"><span>8 questions</span><span>About 2 minutes</span><span>Ask me if your booking system connects</span></div>
+          <h2 tabindex="-1">Ten quick questions, one tap each</h2>
+          <p class="soft">Your best guess is fine. You'll see your biggest problems and how we'd fix each one.</p>
+          <div class="meta"><span>10 questions</span><span>About 2 minutes</span><span>Ask me if your booking system connects</span></div>
           <button class="btn wine" type="button" id="start">Start the quiz</button>
         </div>
       </section>
 
       <section class="step" id="s-q">
         <div class="bar" id="track" aria-hidden="true"><i id="bar"></i></div>
-        <div class="kick" id="qnum">Question 1 of 8</div>
+        <div class="kick" id="qnum">Question 1 of 10</div>
         <h2 id="qtext" tabindex="-1"></h2>
         <p class="soft" id="qhelp"></p>
         <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
@@ -168,20 +168,24 @@ footer a{color:var(--goldb)}
 <script>
 (function(){
   var Q = [
-    {id:"spots", q:"How many open spots do you have in a normal week?", help:"Count your whole team.",
-     o:[["low","0 to 2"],["some","3 to 5"],["many","6 to 10"],["lots","More than 10"]]},
-    {id:"reply", q:"A new client texts or DMs you. How long do they wait?", help:"",
-     o:[["fast","A few minutes"],["same","A few hours"],["next","Until the next day or later"],["depends","It depends on who's free"]]},
-    {id:"visits", q:"Out of 10 clients, how many book their next visit before they leave?", help:"",
-     o:[["most","8 or more"],["half","5 to 7"],["few","Fewer than 5"],["notsure","I'm not sure"]]},
-    {id:"know", q:"Think of your last 5 new clients. Do you know how they found you?", help:"",
-     o:[["all","Yes, all 5"],["some","Some of them"],["no","No, I'd be guessing"]]},
-    {id:"away", q:"If you took a week off, what would happen to your marketing?", help:"",
-     o:[["runs","Someone else would keep it going"],["slows","It would slow down"],["stops","It would stop"]]},
-    {id:"owner", q:"Who could give this 2 hours a week?", help:"That's all it takes. I train them on the calls.",
-     o:[["me","Me"],["team","My manager or front desk"],["va","A virtual assistant"],["none","No one. We can't give it 2 hours"]]},
-    {id:"ads", q:"Could you spend $5 a day on Facebook and Instagram ads?", help:"",
-     o:[["yes","Yes"],["show","Yes, if you show me how"],["no","No"]]},
+    {id:"chair", q:"How many hours a week do you spend behind the chair?", help:"Count only the hours you're with clients.",
+     o:[["30plus","30 or more"],["10to29","10 to 29"],["under10","Fewer than 10"],["none","None. I don't take clients"]]},
+    {id:"onbiz", q:"How many hours a week do you spend working on your business?", help:"Think marketing, planning and training your team. Don't count time with clients.",
+     o:[["none","Almost none"],["1to4","1 to 4"],["5to10","5 to 10"],["over10","More than 10"]]},
+    {id:"util", q:"How full are your team's books in a normal week?", help:"This is your utilization. If you have 40 hours open and 30 are booked, that's 75%.",
+     o:[["85plus","85% or more"],["70to84","70% to 84%"],["50to69","50% to 69%"],["under50","Less than 50%"],["notsure","I don't know my number"]]},
+    {id:"visits", q:"What percent of your clients rebook before they leave?", help:"If 6 out of 10 clients book their next visit, that's 60%.",
+     o:[["75plus","75% or more"],["50to74","50% to 74%"],["under50","Less than 50%"],["notsure","I don't know my number"]]},
+    {id:"leads", q:"Where do most of your new clients come from right now?", help:"Pick the biggest one.",
+     o:[["mouth","Word of mouth"],["social","Instagram or Facebook posts"],["google","Google or our website"],["paid","Paid ads"],["notsure","I don't know"]]},
+    {id:"challenge", q:"What's your biggest challenge right now?", help:"Pick the one that bothers you most.",
+     o:[["empty","Not enough new clients"],["slow","Texts and DMs we don't get to"],["me","Everything runs through me"],["hiring","Finding and keeping good people"],["tech","Tech that's confusing or not set up"]]},
+    {id:"ai", q:"Are you using AI in your business?", help:"ChatGPT and Claude both count.",
+     o:[["yes","Yes, most weeks"],["some","I've tried it a little"],["no","Not yet"]]},
+    {id:"owner", q:"Do you have a VA or front desk manager who could help run your marketing?", help:"I train them on the calls.",
+     o:[["team","Yes, a front desk person or manager"],["va","Yes, a VA"],["me","No, it would be me for now"]]},
+    {id:"time", q:"Could you or someone on your team give this 2 hours a week?", help:"That's all it takes.",
+     o:[["yes","Yes, I can"],["share","Yes, someone on my team can"],["none","No, none of us can"]]},
     {id:"invest", q:"When do you want to start?", help:"",
      o:[["now","February 1, with the next group"],["soon","In the next few months"],["exploring","I'm just looking for now"]]}
   ];
@@ -244,49 +248,64 @@ footer a{color:var(--goldb)}
   function label(id){ var q = Q.filter(function(x){return x.id===id})[0]; var o = q.o.filter(function(x){return x[0]===A[id]})[0]; return o ? o[1] : ""; }
 
   function score(){
-    // Only someone who won't put in any time sees "not yet". Everything else is a conversation.
-    if (A.owner === "none") return {r:"notyet"};
-    var open = A.ads === "no";
-    return {r: A.invest === "now" && !open ? "ready" : "almost", open:open};
+    // Only a salon where no one can give 2 hours a week sees "not yet".
+    if (A.time === "none") return {r:"notyet"};
+    return {r: A.invest === "now" ? "ready" : "almost"};
   }
 
   var EMAIL = "info@jenniferjadealvarez.com";
   // s: name saved to Flodesk, t: title, w: why it matters, k: when we fix it, f: how, tip: something to do today
   var PAIN = {
-    empty:{s:"Open spots", t:"Open spots", w:"Once an empty hour passes, you can't sell it. The bills still come.", k:"Weeks 2 to 6", f:"We build one offer, one new-client page and ads that send people to it.", tip:"Pick one opening this week and offer it by name to five clients you haven't seen in a while."},
-    slow:{s:"Slow replies", t:"Slow replies", w:"While they wait, they may book somewhere else.", k:"Weeks 4 and 5", f:"PRISM answers new texts and DMs, day or night. Anyone who doesn't book hears from you again.", tip:"Turn on an instant reply in Instagram with your booking link in it."},
+    empty:{s:"Open spots", t:"Open spots on the books", w:"Once an empty hour passes, you can't sell it. The bills still come.", k:"Weeks 2 to 6", f:"We build one offer, one new-client page and ads that send people to it.", tip:"Pick one opening this week and offer it by name to five clients you haven't seen in a while."},
+    slow:{s:"Missed messages", t:"Unanswered messages", w:"While new clients wait, they may book somewhere else.", k:"Weeks 4 and 5", f:"PRISM answers new texts and DMs, day or night. Anyone who doesn't book hears from you again.", tip:"Turn on an instant reply in Instagram with your booking link in it."},
     rebook:{s:"Not rebooking", t:"Clients leaving without a next visit", w:"You already won them over. Now you have to win them back.", k:"Week 7", f:"We set up rebooking so clients leave with their next visit booked.", tip:"Ask every client this week, while they're still in the chair, when they want to come back."},
     unknown:{s:"Unclear marketing", t:"Guessing at your marketing", w:"If you don't know what works, you can't do more of it.", k:"Week 1", f:"We build a simple scorecard that shows what brings clients in.", tip:"Ask every new client this week how they found you, and write it down."},
-    me:{s:"Runs through owner", t:"Marketing that depends on you", w:"When you're busy or away, new clients slow down too.", k:"Week 8", f:"We hand the system to someone you pick, and I train them to run it.", tip:"Write down one marketing task you do every week and teach it to someone else."}
+    mouth:{s:"Relies on word of mouth", t:"Counting on word of mouth", w:"It means people love you. But you can't turn it up when the books are slow.", k:"Weeks 2 to 6", f:"We build an offer, a new-client page and ads, so you have another way to reach new people.", tip:"Ask three happy clients this week for a Google review."},
+    time:{s:"No time for the business", t:"No time to work on the business", w:"The work that grows your salon keeps waiting for a free hour.", k:"Week 8", f:"We build your marketing in about 2 hours a week, then hand it to someone you pick.", tip:"Block one hour this week with no clients in it, and use it to plan."},
+    me:{s:"Runs through owner", t:"Everything runs through you", w:"When you're busy or away, things slow down too.", k:"Week 8", f:"We hand your marketing to someone you pick, and I train them to run it.", tip:"Write down one task you do every week and teach it to someone else."},
+    hiring:{s:"Hiring", t:"Finding and keeping good people", w:"When you're short on people, you fill the gaps yourself.", l:"What we can help with", f:"We don't hire salon staff for you. We do help more people see your salon and what makes it special.", tip:"Write down three tasks you'd hand to a new person first. That's the start of your job post."},
+    tech:{s:"Tech setup", t:"Tech that's confusing or not set up", w:"When your tools don't do their job, the work comes back to you.", k:"Weeks 3 to 5", f:"We set up your marketing tools together, one step at a time.", tip:"Pick the one tool that slows you down most, and write down the one job you need it to do."}
   };
-  // What each answer tells us: [pain, how serious (2 = fix first), what we say back]
+  var CHAIR = {"30plus":"30 or more hours a week behind the chair", "10to29":"10 to 29 hours a week behind the chair", under10:"fewer than 10 hours a week behind the chair"};
+  // What each answer tells us: [pain, how serious (2 before 1), what we say back]
   var FOUND = {
-    spots:{some:["empty",1,"You have 3 to 5 open spots a week."], many:["empty",2,"You have 6 to 10 open spots a week."], lots:["empty",2,"You have more than 10 open spots a week."]},
-    reply:{same:["slow",1,"New clients wait a few hours to hear from you."], next:["slow",2,"New clients wait until the next day or later to hear from you."], depends:["slow",2,"How fast new clients hear back depends on who's free."]},
-    visits:{half:["rebook",1,"3 to 5 out of 10 clients leave without a next visit."], few:["rebook",2,"More than half your clients leave without a next visit."], notsure:["rebook",1,"You're not sure how many clients leave without a next visit."]},
-    know:{some:["unknown",1,"You only know how some of your new clients found you."], no:["unknown",2,"You'd be guessing how your last 5 new clients found you."]},
-    away:{slows:["me",1,"Your marketing slows down when you're away."], stops:["me",2,"Your marketing stops when you're away."]}
+    util:{"50to69":["empty",1,"Your books are 50% to 69% full."], under50:["empty",2,"Your books are less than half full."], notsure:["unknown",1,"You don't know how full your books are."]},
+    visits:{"50to74":["rebook",1,"50% to 74% of your clients rebook before they leave."], under50:["rebook",2,"Less than half your clients rebook before they leave."], notsure:["rebook",1,"You don't know how many clients rebook before they leave."]},
+    leads:{notsure:["unknown",2,"You don't know where most of your new clients come from."], mouth:["mouth",1,"Most of your new clients come from word of mouth."]}
   };
   function pains(){
-    var out = [];
+    var out = [{id:A.challenge, n:3, said:"You said this is your biggest challenge."}];
+    function add(id, n, said){
+      // Same problem from two answers: one card that shows both.
+      var had = out.filter(function(p){ return p.id === id; })[0];
+      if (had){ had.said += " " + said; had.n = Math.max(had.n, n); }
+      else out.push({id:id, n:n, said:said});
+    }
+    if (A.onbiz === "none" || (A.onbiz === "1to4" && (A.chair === "30plus" || A.chair === "10to29"))){
+      var biz = A.onbiz === "none" ? "almost no time" : "1 to 4 hours";
+      add(A.challenge === "me" ? "me" : "time", A.onbiz === "none" ? 2 : 1, CHAIR[A.chair] ? "You spend " + CHAIR[A.chair] + " and " + biz + " on the business." : "You spend " + biz + " working on the business.");
+    }
     Object.keys(FOUND).forEach(function(id){
       var f = FOUND[id][A[id]];
-      if (f) out.push({id:f[0], n:f[1], said:f[2]});
+      // Open spots and word of mouth have the same fix, so don't show both.
+      if (f && !(f[0] === "mouth" && out.some(function(p){ return p.id === "empty"; }))) add(f[0], f[1], f[2]);
     });
-    return out.filter(function(p){ return p.n === 2; }).concat(out.filter(function(p){ return p.n === 1; }));
+    return [3,2,1].reduce(function(a, n){ return a.concat(out.filter(function(p){ return p.n === n; })); }, []);
   }
   function painCards(tips){
     return '<ul class="pains">' + pains().slice(0,3).map(function(p){
       var d = PAIN[p.id];
-      return '<li><h3>' + d.t + '</h3><p class="spot">' + p.said + '</p><p>' + d.w + '</p><p class="fix"><b>' + (tips ? 'Try this now' : 'How we fix it, ' + d.k) + '</b>' + (tips ? d.tip : d.f) + '</p></li>';
+      return '<li><h3>' + d.t + '</h3><p class="spot">' + p.said + '</p><p>' + d.w + '</p><p class="fix"><b>' + (tips ? 'Try this now' : d.l || 'How we fix it, ' + d.k) + '</b>' + (tips ? d.tip : d.f) + '</p></li>';
     }).join("") + '</ul>';
   }
   function gaps(){
     var g = [];
     if (A.owner === "me") g.push("You'd run this yourself to start. We'll plan who takes it over, so it doesn't stay on your plate.");
-    if (A.owner === "team" || A.owner === "va") g.push("Your " + (A.owner === "va" ? "virtual assistant" : "manager or front desk") + " can join every call at no extra cost. I'll teach them to run it.");
-    if (A.ads === "show") g.push("I'll show you how the ads work before you spend anything.");
-    if (A.ads === "no") g.push("Ads are part of the program and start at $5 a day. If that's a worry, let's talk about it first.");
+    else g.push("Your " + (A.owner === "va" ? "VA" : "front desk or manager") + " can join every call at no extra cost. I'll teach them to run it.");
+    if (A.ai === "no") g.push("New to AI? That's okay. I'll show you how to use it, one step at a time.");
+    if (A.ai === "some") g.push("You've tried AI a little. I'll show you where it saves you time in your salon.");
+    if (A.ai === "yes") g.push("You already use AI, so you have a head start. We'll put it to work on your marketing.");
+    g.push("Ads are part of the program and start at $5 a day. I'll show you how they work before you spend anything.");
     return g;
   }
 
@@ -294,27 +313,22 @@ footer a{color:var(--goldb)}
   function list(a){ return '<ul class="why">' + a.map(function(w){return "<li>" + w + "</li>"}).join("") + '</ul>'; }
 
   function renderResult(s, name){
-    var n = Math.min(pains().length, 3), who = name ? esc(name) + ", " : "";
+    var who = name ? esc(name) + ", " : "";
     var g = gaps(), more = g.length ? list(g) : "";
     var mail = '<a class="btn" href="mailto:' + EMAIL + '?subject=Volume%20Accelerator%20question">Message me</a>';
     var h = '<span class="badge">Your results</span>';
-    if (n){
-      h += '<h2 tabindex="-1">' + (who || "Here's ") + (who ? "here's " : "") + 'what to fix first.</h2>' + painCards(s.r === "notyet");
-    } else {
-      h += '<h2 tabindex="-1">' + (who ? who + "your" : "Your") + ' basics are strong.</h2>';
-      h += '<p>Your book is close to full, you reply fast, clients rebook, you know what brings them in and it runs without you. Nice work. The next step is growing on purpose.</p>';
-    }
+    h += '<h2 tabindex="-1">' + (who ? who + "here's" : "Here's") + ' what to fix first.</h2>' + painCards(s.r === "notyet");
     h += '<div class="fit">';
     if (s.r === "ready"){
       h += '<h3>You\'re ready.</h3><p>We build this together in The Volume Accelerator, starting Monday, February 1.</p>' + more;
       h += '<p>There are only 10 spots. You\'re on the waitlist now, and I\'ll email you when it\'s time to reserve yours.</p>';
       h += '<div class="actions"><a class="btn wine" href="/">See the 90-day plan</a>' + mail + '</div>';
     } else if (s.r === "almost"){
-      h += '<h3>You\'re close.</h3><p>We build this together in The Volume Accelerator. ' + (s.open ? 'There\'s one thing to talk through first.' : 'The only question is timing.') + '</p>' + more;
+      h += '<h3>You\'re close.</h3><p>We build this together in The Volume Accelerator. ' + 'The only question is timing.</p>' + more;
       h += '<div class="actions"><a class="btn wine" href="/">See what\'s inside</a>' + mail + '</div>';
     } else {
       h += '<h3>Not quite yet, and that\'s okay.</h3><p>The program takes 2 hours a week from you, a manager or a VA. Without that, I don\'t want you paying for something you won\'t get to use.</p>';
-      h += '<p>' + (n ? 'Start with the ideas above. ' : '') + 'When 2 hours a week feels doable, come back.</p>';
+      h += '<p>' + 'Start with the ideas above. When 2 hours a week feels doable, come back.</p>';
       h += '<div class="actions">' + mail + '</div>';
     }
     h += '<div class="sig">Jennifer</div></div>';
@@ -332,7 +346,7 @@ footer a{color:var(--goldb)}
     var s = score();
     var btn = $("go"); btn.disabled = true; btn.textContent = "One moment...";
     var answers = {}; Q.forEach(function(q){ answers[q.id] = label(q.id); });
-    answers.problem = pains().map(function(p){ return PAIN[p.id].s + (p.id === "empty" ? " (" + label("spots") + " a week)" : ""); }).join(", ") || "None found";
+    answers.problem = pains().map(function(p){ return PAIN[p.id].s; }).join(", ");
     answers.booking = bk;
     var ctrl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
