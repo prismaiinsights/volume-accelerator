@@ -12,13 +12,15 @@ const RESULT_LABELS = { ready: "Ready", almost: "Close", notyet: "Not yet" };
 const FIELD_LABELS = {
   result: "Quiz result",
   problem: "Quiz pain points",
-  reply: "Quiz reply speed",
+  chair: "Quiz time behind chair",
+  onbiz: "Quiz time on business",
+  util: "Quiz utilization",
   visits: "Quiz rebooking",
-  cost: "Quiz cost to them",
+  leads: "Quiz lead source",
+  challenge: "Quiz biggest challenge",
+  ai: "Quiz uses AI",
   owner: "Quiz who runs it",
   time: "Quiz time to give",
-  tech: "Quiz tech comfort",
-  ads: "Quiz ad budget",
   invest: "Quiz start timing",
   booking: "Quiz booking system"
 };
