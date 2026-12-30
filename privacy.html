@@ -41,16 +41,25 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
 /* stacked logo */
 .brand{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.02;white-space:nowrap}
 .brand i{display:block;padding-right:.08em}
+
+/* accessibility: skip link, and a two-tone focus ring that shows on light and dark */
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:#F5F0E6;color:#4C080C;padding:12px 18px;border-radius:6px;font:600 15px Montserrat,system-ui,sans-serif}
+.skip:focus{top:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.dd>summary:focus-visible,.faq summary:focus-visible{outline:2px solid #F5F0E6!important;outline-offset:2px!important;box-shadow:0 0 0 6px #4C080C!important}
+.links a:focus-visible{outline-offset:-2px!important;box-shadow:none!important}
+main:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a></div></div>
+<a class="skip" href="#main">Skip to the main content</a>
+<nav class="top" aria-label="Main"><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a></div></nav>
 <header class="hero">
   <div class="lab">PRISM AI Insights&#8482;</div>
   <h1>Privacy Policy</h1>
   <p>Last updated December 30, 2026</p>
 </header>
-<main class="doc">
+<main class="doc" id="main" tabindex="-1">
 
 <p class="lead">This page explains what information we collect when you use this site, take the quiz or join The Volume Accelerator, how we use it, and the choices you have.</p>
 
@@ -58,53 +67,66 @@ footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
 <p>This site is run by PRISM AI Insights&#8482; for The Volume Accelerator, a coaching program led by Jennifer Alvarez. Contact us anytime at <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a>.</p>
 
 <h2>2. What we collect</h2>
-<ul>
-<li><strong>What you give us:</strong> your first name, email address and quiz answers when you take the quiz, and anything you send us by email.</li>
-<li><strong>When you join:</strong> your name, email and the information you share about your business, on calls and in the community.</li>
-<li><strong>When you fill out the member questionnaire:</strong> your name, business name, email and your answers about your business, such as sales, marketing costs and booking software. If you choose to add a helper, we also collect their name and email.</li>
-<li><strong>Payments:</strong> handled by Stripe and Klarna. We don't see or store your full card number.</li>
-<li><strong>Basic technical information:</strong> our hosting provider may log things like your IP address and browser type to keep the site running and secure.</li>
-</ul>
+<p><b>When you take the quiz:</b> your first name, email address, the booking system you use, your quiz answers and your result. Your answers cover your hours, how full your books are, your rebooking, where your clients come from, your biggest challenge, whether you use AI, who could help you, how much time you have and when you'd like to start.</p>
+<p><b>When you email us:</b> your email address and whatever you write.</p>
+<p><b>When you join the program:</b> your name, email and what you share about your business in forms, on calls and in the community. Calls are recorded and shared with your group.</p>
+<p><b>When you pay:</b> Stripe or Klarna handles your payment. We can see that you paid, but we don't see or store your full card number.</p>
+<p><b>When you visit:</b> our hosting provider may log basic technical details, like your IP address, browser type and the page you opened, to keep the site running and secure.</p>
+<p>Please don't send us your clients' names, health details or passwords through the quiz or by email.</p>
 
 <h2>3. How we use it</h2>
 <ul>
-<li>To show you your quiz result and send you emails about growing your salon and about the program</li>
-<li>To plan your 90 days from your questionnaire answers</li>
-<li>To invite your helper to calls and send them program details, if you add one</li>
-<li>To deliver the program, answer your questions and support you</li>
-<li>To improve the quiz, the program and our content</li>
+  <li>To show you your quiz results</li>
+  <li>To email you ideas for your salon and news about the program, matched to your answers</li>
+  <li>To check whether your booking system connects with PRISM</li>
+  <li>To run the program, answer your questions and support you</li>
+  <li>To improve the quiz, the program and our content</li>
 </ul>
 
 <h2>4. Who we share it with</h2>
-<p>We don't sell your information. We share it only with services that help us run the program:</p>
+<p>We don't sell your information, and we don't share it with advertisers. We share it only with services that help us run things:</p>
 <ul>
-<li>Flodesk, for our email list</li>
-<li>Jotform, which collects and stores member questionnaire answers</li>
-<li>Stripe and Klarna, for payments</li>
-<li>Vercel, which hosts this site</li>
-<li>Skool, for the members' community</li>
-<li>Google Fonts, which loads the fonts on this page</li>
+  <li>Flodesk, which stores our email list and your quiz answers, and sends our emails</li>
+  <li>Vercel, which hosts this site and passes your quiz answers to Flodesk</li>
+  <li>Google Fonts, which loads the lettering on this site and receives your IP address and browser type to do it</li>
+  <li>Stripe and Klarna, for payments</li>
+  <li>Skool, for the members' community</li>
+  <li>The video call service we use for live calls and recordings</li>
 </ul>
-<p>We may also share information if the law requires it.</p>
+<p>Each of them has its own privacy policy. We may also share information if the law requires it.</p>
 
-<h2>5. Emails</h2>
-<p>Every email we send has an unsubscribe link. Click it anytime and you'll stop getting marketing emails from us.</p>
+<h2 id="cookies">5. Cookies and tracking</h2>
+<p>This site doesn't set cookies. It has no ad trackers, no analytics and no social media pixels, and we don't let advertising companies collect information about you here. That's why you don't see a cookie banner.</p>
+<p>If you click through to another site, like our checkout, Skool or PRISM, that site may use its own cookies.</p>
+<p><b>Do Not Track and Global Privacy Control:</b> some browsers can send a signal asking sites not to track you or sell your information. We don't do either one, so the site works the same way with or without the signal.</p>
+<p>If we ever add cookies or tracking, we'll update this page first and ask for your permission where the law calls for it.</p>
 
-<h2>6. Your choices</h2>
-<p>You can ask us to show you, correct or delete the information we have about you. Email <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a> and we'll take care of it.</p>
+<h2>6. Emails</h2>
+<p>When you ask for your quiz results, you also agree to get marketing emails from us. Every one has an unsubscribe link. Click it anytime and the marketing emails stop. Our email service may tell us whether you opened an email or clicked a link in it.</p>
 
-<h2>7. Keeping it safe</h2>
+<h2>7. How long we keep it</h2>
+<p>We keep your information while you're on our email list or in the program, and after that only as long as we need it for our records, taxes or legal reasons. You can ask us to delete it sooner.</p>
+
+<h2>8. Your choices</h2>
+<p>Wherever you live, you can ask us to show you, correct or delete the information we have about you. Email <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a> from the address you used with us. We'll answer within 45 days, and we won't treat you differently for asking.</p>
+<p>Our services may store your information in the United States or other countries.</p>
+
+<h2>9. Keeping it safe</h2>
 <p>We use trusted services and keep access limited to the people who need it. No system is perfectly secure, but we take care with your information.</p>
 
-<h2>8. Children</h2>
-<p>This site and program are for business owners. They aren't meant for anyone under 18.</p>
+<h2>10. Children</h2>
+<p>This site and program are for business owners. They aren't meant for anyone under 18, and we don't knowingly collect information from children.</p>
 
-<h2>9. Changes</h2>
+<h2>11. Changes</h2>
 <p>If we change how we use your information, we'll update this page and the date at the top.</p>
+
+<h2>12. Questions</h2>
+<p>Email <a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a>.</p>
+
 </main>
 <footer><div class="in">
   <span>&#169; 2026 PRISM AI Insights&#8482;. All rights reserved. The Volume Accelerator by Jennifer Alvarez.</span>
-  <span class="fl"><a href="/">Back to the program</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
+  <span class="fl"><a href="/">Back to the program</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/privacy#cookies">Cookies</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
 </div></footer>
 </body>
 </html>

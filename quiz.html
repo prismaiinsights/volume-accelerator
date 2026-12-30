@@ -72,7 +72,7 @@ nav a:focus-visible,footer a:focus-visible{outline:2px solid var(--goldb);outlin
 @media(hover:hover){.opt:hover{border-color:#bfa65c;transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,27,28,.12),0 0 0 1px #d8c587}.opt:hover::before{background:var(--goldb)}}
 .back{margin-top:20px;background:none;border:0;color:var(--soft);font:500 14px Montserrat,system-ui,sans-serif;cursor:pointer;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bfa65c}
 label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
-input[type=text],input[type=email]{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--rule);border-radius:10px;background:#fff;color:var(--ink);font:16px Montserrat,system-ui,sans-serif}
+input[type=text],input[type=email]{width:100%;min-height:52px;padding:12px 16px;border:1px solid #85784f;border-radius:10px;background:#fff;color:var(--ink);font:16px Montserrat,system-ui,sans-serif}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:#a3262d;font-size:14px;min-height:20px;margin:10px 0 0}
 .fine{font-size:13px;color:var(--soft);margin:16px 0 0}
@@ -103,12 +103,21 @@ footer a{color:var(--goldb)}
 .res .fit h3{font:400 30px/1.15 var(--serif);color:var(--wine);margin:0 0 10px}
 @media(hover:hover){.res .pains li:hover{transform:translateY(-4px);border-color:#bfa65c;box-shadow:0 14px 30px rgba(30,27,28,.13),0 0 0 1px var(--goldb)}}
 @media(max-width:600px){.res .pains li{padding:20px 18px 18px}}
+
+/* accessibility: skip link, and a two-tone focus ring that shows on light and dark */
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:#F5F0E6;color:#4C080C;padding:12px 18px;border-radius:6px;font:600 15px Montserrat,system-ui,sans-serif}
+.skip:focus{top:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.dd>summary:focus-visible,.faq summary:focus-visible{outline:2px solid #F5F0E6!important;outline-offset:2px!important;box-shadow:0 0 0 6px #4C080C!important}
+.links a:focus-visible{outline-offset:-2px!important;box-shadow:none!important}
+main:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<nav><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a><a class="navback" href="/">See the program</a></div></nav>
+<a class="skip" href="#main">Skip to the main content</a>
+<nav aria-label="Main"><div class="in"><a class="brand" href="/">The Volume <i>Accelerator</i></a><a class="navback" href="/">See the program</a></div></nav>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="mono" aria-hidden="true">V</div>
   <header class="hero">
     <div class="lab">Free 2-minute quiz</div>
@@ -141,29 +150,30 @@ footer a{color:var(--goldb)}
         <div class="bar" id="track2" aria-hidden="true"><i style="width:100%"></i></div>
         <div class="kick">Last step</div>
         <h2 tabindex="-1">Where should I send your results?</h2>
-        <p class="soft">Your results show up on the next screen. I'll also send you a few ideas you can use in your salon this week.</p>
+        <p class="soft">Your results show up on the next screen. I'll also send you a few ideas you can use in your salon this week. Please fill in all three.</p>
         <form id="form" novalidate>
           <label for="fn">First name</label>
-          <input type="text" id="fn" name="first_name" autocomplete="given-name" required maxlength="60">
+          <input type="text" id="fn" aria-describedby="err" name="first_name" autocomplete="given-name" required maxlength="60">
           <label for="em">Email</label>
-          <input type="email" id="em" name="email" autocomplete="email" required maxlength="254">
+          <input type="email" id="em" aria-describedby="err" name="email" autocomplete="email" required maxlength="254">
           <label for="bk">Which booking system does your salon use?</label>
-          <input type="text" id="bk" name="booking" autocomplete="off" required maxlength="80" placeholder="Type the name, or none">
+          <input type="text" id="bk" aria-describedby="bkh err" name="booking" autocomplete="off" required maxlength="80" placeholder="Type the name, or none">
+          <p class="fine" id="bkh" style="margin-top:6px">So I can check whether it connects with PRISM.</p>
           <div class="hp" aria-hidden="true"><label for="co">Company</label><input type="text" id="co" name="company" tabindex="-1" autocomplete="off"></div>
           <p class="err" id="err" role="alert"></p>
+          <p class="fine" style="margin:14px 0 18px">When you tap "Show my results," you agree to get emails from me, Jennifer Alvarez, with ideas for your salon and news about the program. I save your name, email and quiz answers in Flodesk, my email service, so what I send fits your salon. You can unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</p>
           <button class="btn wine" type="submit" id="go">Show my results</button>
-          <p class="fine">You'll get emails from Jennifer Alvarez. Unsubscribe anytime. See our <a href="/privacy">privacy policy</a>.</p>
         </form>
         <button class="back" type="button" id="back2">Back</button>
       </section>
 
-      <section class="step res" id="s-result" aria-live="polite"></section>
+      <section class="step res" id="s-result"></section>
 
     </div>
   </div>
 </main>
 
-<footer>The Volume Accelerator &#183; PRISM AI Insights&#8482; &#183; <a href="/terms">Terms</a> &#183; <a href="/privacy">Privacy</a><br>&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</footer>
+<footer>The Volume Accelerator &#183; PRISM AI Insights&#8482; &#183; <a href="/terms">Terms</a> &#183; <a href="/privacy">Privacy</a> &#183; <a href="/privacy#cookies">Cookies</a><br>&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</footer>
 
 <script>
 (function(){
@@ -339,9 +349,11 @@ footer a{color:var(--goldb)}
   $("form").addEventListener("submit", function(e){
     e.preventDefault();
     var fn = $("fn").value.trim(), em = $("em").value.trim(), bk = $("bk").value.trim();
-    if (!fn){ $("err").textContent = "Please add your first name."; $("fn").focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ $("err").textContent = "Please check your email address."; $("em").focus(); return; }
-    if (!bk){ $("err").textContent = "Please add your booking system, or type none."; $("bk").focus(); return; }
+    function bad(id, msg){ $("err").textContent = msg; $(id).setAttribute("aria-invalid","true"); $(id).focus(); }
+    ["fn","em","bk"].forEach(function(id){ $(id).removeAttribute("aria-invalid"); });
+    if (!fn) return bad("fn", "Please add your first name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return bad("em", "Please check your email address. It should look like name@example.com.");
+    if (!bk) return bad("bk", "Please add your booking system, or type none.");
     $("err").textContent = "";
     var s = score();
     var btn = $("go"); btn.disabled = true; btn.textContent = "One moment...";

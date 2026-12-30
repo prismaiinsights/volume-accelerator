@@ -370,10 +370,19 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
 @media(hover:hover){.box:hover,.inc .card:hover,.faq details:hover,.bonus:hover{transform:translateY(-5px);border-color:var(--goldb);box-shadow:0 16px 36px rgba(30,27,28,.16),0 0 0 1px var(--goldb)}.price .box:hover{box-shadow:0 18px 38px rgba(0,0,0,.4),0 0 0 1px rgba(216,197,135,.7)}}
 @media(max-width:600px){.ph .out{min-height:0}.inc .card summary span{min-height:0}.box,.inc .card,.faq details{padding-inline:18px}.box>summary{font-size:19px}.after th{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.pop,.pop:hover,.pop.reading{transform:none!important;transition:none!important}}
+
+/* accessibility: skip link, and a two-tone focus ring that shows on light and dark */
+.skip{position:absolute;left:12px;top:-80px;z-index:99;background:#F5F0E6;color:#4C080C;padding:12px 18px;border-radius:6px;font:600 15px Montserrat,system-ui,sans-serif}
+.skip:focus{top:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,.dd>summary:focus-visible,.faq summary:focus-visible{outline:2px solid #F5F0E6!important;outline-offset:2px!important;box-shadow:0 0 0 6px #4C080C!important}
+.links a:focus-visible{outline-offset:-2px!important;box-shadow:none!important}
+main:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to the main content</a>
+<nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">The Volume <i>Accelerator</i></a>
     <div class="links">
@@ -387,6 +396,7 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header class="hero band framed" id="top">
   <div class="mono" aria-hidden="true">V</div>
   <div class="wrap">
@@ -406,7 +416,8 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
       </div>
     </div>
 
-    <div class="track" aria-label="The 90-day roadmap">
+    <div class="track">
+      <h2 class="vh">The 90-day roadmap</h2>
       <div class="tl" aria-hidden="true">
         <div class="rail"></div>
         <i class="dot" style="left:4.167%"></i><i class="dot" style="left:12.500%"></i><i class="dot" style="left:20.833%"></i><i class="dot" style="left:29.167%"></i><i class="dot" style="left:37.500%"></i><i class="dot" style="left:45.833%"></i><i class="dot" style="left:54.167%"></i><i class="dot" style="left:62.500%"></i><i class="dot" style="left:70.833%"></i><i class="dot" style="left:79.167%"></i><i class="dot" style="left:87.500%"></i><i class="dot" style="left:95.833%"></i>
@@ -564,10 +575,10 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
     <div class="pafter">
       <details class="dd box pop"><summary>Prices after Day 90, if you want to keep going</summary><table class="after">
         <tbody>
-          <tr><th>PRISM Growth (AI strategist, texts and DMs)</th><td>$249 / month</td></tr>
-          <tr><th>PRISM Pro (full AI concierge: voice, texts, DMs and AI strategist)</th><td>$499 / month</td></tr>
-          <tr><th>Monthly group coaching (weekly calls and the Skool community)</th><td>$799 / month</td></tr>
-          <tr><th>One-on-one session</th><td>$597</td></tr>
+          <tr><th scope="row">PRISM Growth (AI strategist, texts and DMs)</th><td>$249 / month</td></tr>
+          <tr><th scope="row">PRISM Pro (full AI concierge: voice, texts, DMs and AI strategist)</th><td>$499 / month</td></tr>
+          <tr><th scope="row">Monthly group coaching (weekly calls and the Skool community)</th><td>$799 / month</td></tr>
+          <tr><th scope="row">One-on-one session</th><td>$597</td></tr>
         </tbody>
       </table></details>
       <p class="fine">Usage fees may apply to PRISM. Not included: ad spend, virtual assistant wages and third-party software.</p>
@@ -606,10 +617,12 @@ footer .disc{flex-basis:100%;margin:4px 0 0;font-size:12px;opacity:.7}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <span>The Volume Accelerator by Jennifer Alvarez &#183; PRISM AI Insights&#8482;</span>
-    <span class="flinks"><a href="https://www.prismaiinsights.com" rel="noopener">Learn about PRISM AI Insights</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
+    <span class="flinks"><a href="https://www.prismaiinsights.com" rel="noopener">Learn about PRISM AI Insights</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/privacy#cookies">Cookies</a><a href="mailto:info@jenniferjadealvarez.com">info@jenniferjadealvarez.com</a></span>
     <p class="disc">Results vary. Every salon is different, and nothing on this page promises specific income, bookings or client numbers.</p>
     <p class="disc">&#169; 2026 PRISM AI Insights&#8482;. All rights reserved.</p>
   </div>
